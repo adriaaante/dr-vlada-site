@@ -163,27 +163,70 @@
   }
 
   /* -------- Рендер портфолио -------- */
+  let activeFilter = 'all';
   function renderPortfolio() {
     const grid = $('#portfolio-grid');
     if (!grid) return;
     const items = window.VB_PORTFOLIO || [];
-    const featuredOnly = grid.hasAttribute('data-featured');
-    const list = featuredOnly ? items.filter(x => x.featured).slice(0, 6) : items.slice();
+    let list;
+    if (grid.hasAttribute('data-featured')) list = items.filter(x => x.featured).slice(0, 6);
+    else list = activeFilter === 'all' ? items : items.filter(x => x.category === activeFilter);
     grid.innerHTML = list.map(caseCardHTML).join('');
-
-    // фильтры
+  }
+  function setupFilters() {
     const filters = $('#portfolio-filters');
-    if (filters) {
-      filters.addEventListener('click', (e) => {
-        const chip = e.target.closest('.filter-chip');
-        if (!chip) return;
-        $$('.filter-chip', filters).forEach(c => c.classList.toggle('is-active', c === chip));
-        const cat = chip.getAttribute('data-filter');
-        const filtered = cat === 'all' ? items : items.filter(x => x.category === cat);
-        grid.innerHTML = filtered.map(caseCardHTML).join('');
-        observeReveals(grid);
-      });
-    }
+    if (!filters) return;
+    filters.addEventListener('click', (e) => {
+      const chip = e.target.closest('.filter-chip');
+      if (!chip) return;
+      $$('.filter-chip', filters).forEach(c => c.classList.toggle('is-active', c === chip));
+      activeFilter = chip.getAttribute('data-filter');
+      renderPortfolio();
+    });
+  }
+
+  /* -------- Правки из студии доктора (gift-studio.html) --------
+     Студия сохраняет на хостинге site-data/content.json:
+       prices: { 'fillers-1-1': 15000, ... } — числа для [data-price]
+       cases:  { slug: {...} } — новые работы (custom) и правки встроенных
+               из portfolio.js (hidden / featured / тексты / фото).
+     Файла нет (локальный запуск, ничего не меняли) — сайт как в репо. */
+  function loadSiteContent() {
+    if (location.protocol === 'file:') return;
+    fetch('site-data/content.json', { cache: 'no-cache' })
+      .then(r => (r.ok ? r.json() : null))
+      .then(c => {
+        if (!c) return;
+        applyPrices(c.prices || {});
+        if (c.cases && Object.keys(c.cases).length) {
+          window.VB_PORTFOLIO = mergeCases(window.VB_PORTFOLIO || [], c.cases);
+          renderPortfolio();
+        }
+      })
+      .catch(() => {});
+  }
+  function applyPrices(prices) {
+    $$('[data-price]').forEach(el => {
+      const v = Number(prices[el.getAttribute('data-price')]);
+      if (v > 0) el.textContent = v.toLocaleString('ru-RU').replace(/\s/g, ' ');
+    });
+  }
+  function mergeCases(base, cases) {
+    const okImg = s => typeof s === 'string' &&
+      /^(assets\/img\/portfolio\/|site-data\/portfolio\/)[\w\/.-]+\.(jpe?g|png|webp|svg)$/.test(s);
+    const apply = (item, o) => {
+      const r = Object.assign({}, item);
+      ['title', 'summary', 'duration', 'category', 'categoryLabel', 'layout', 'featured', 'details']
+        .forEach(k => { if (o[k] !== undefined) r[k] = o[k]; });
+      if (okImg(o.image)) r.image = o.image;
+      return r;
+    };
+    const own = Object.keys(cases)
+      .filter(slug => cases[slug].custom && okImg(cases[slug].image))
+      .sort((a, b) => (cases[b].ts || 0) - (cases[a].ts || 0))
+      .map(slug => apply({ slug }, cases[slug]));
+    const builtIn = base.map(x => (cases[x.slug] ? apply(x, cases[x.slug]) : x));
+    return own.concat(builtIn).filter(x => !(cases[x.slug] && cases[x.slug].hidden));
   }
 
   function caseCardHTML(item) {
@@ -395,6 +438,8 @@
     setupMobileMenu();
     setupFab();
     renderPortfolio();
+    setupFilters();
+    loadSiteContent();
     setupLightbox();
     setupCounters();
     setupYear();

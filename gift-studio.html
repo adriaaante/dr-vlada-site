@@ -5,7 +5,7 @@
   <!-- страницы часто обновляются — браузер должен проверять свежесть -->
   <meta http-equiv="Cache-Control" content="no-cache">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Студия сертификатов — Doctor Bobrova</title>
+  <title>Студия доктора — Doctor Bobrova</title>
   <meta name="robots" content="noindex, nofollow">
   <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -244,6 +244,142 @@
     }
     .hitem__btn:hover{border-color:var(--gold);color:var(--gold-dark);}
     .hitem__btn--del:hover{border-color:var(--error);color:var(--error);}
+
+    /* ============ Вкладки студии ============ */
+    [hidden]{display:none !important;}
+    .tabs{
+      position:sticky;top:0;z-index:20;display:flex;gap:6px;padding:8px;margin:-14px 0 30px;
+      background:rgba(253,250,243,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+      border:1px solid var(--border);border-radius:100px;box-shadow:var(--shadow);
+    }
+    .tabs__btn{
+      flex:1;display:flex;align-items:center;justify-content:center;gap:8px;
+      font:600 14px/1 var(--body);color:var(--teal);padding:13px 10px;border-radius:100px;
+      transition:background .2s, color .2s;
+    }
+    .tabs__btn:hover{background:var(--gold-pale);}
+    .tabs__btn.on{background:var(--teal);color:#fff;}
+    @media (max-width:520px){
+      .tabs{gap:4px;padding:5px;}
+      .tabs__btn{flex-direction:column;gap:4px;font-size:12px;padding:9px 4px;border-radius:18px;}
+      .tabs{border-radius:24px;}
+    }
+    .tabhead{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:22px;}
+    .tabhead h2{font-family:var(--display);font-weight:600;font-size:clamp(26px,5vw,32px);color:var(--teal);margin-bottom:6px;}
+    .tabhead p{font-size:14px;color:var(--muted);max-width:640px;line-height:1.55;}
+    .bigbtn--teal{color:#fff;background:var(--teal);box-shadow:0 10px 24px rgba(14,61,77,.22);}
+    .bigbtn--plain{color:var(--teal);border:1.4px solid var(--border);background:#fff;}
+    .bigbtn--plain:hover{border-color:var(--gold);}
+    .bigbtn[disabled]{opacity:.55;pointer-events:none;}
+    .opt{color:var(--muted);font-weight:500;text-transform:none;letter-spacing:0;font-size:12.5px;}
+
+    /* ---------- портфолио: форма ---------- */
+    .pf-form{margin-bottom:30px;scroll-margin-top:90px;}
+    .pf-form__title{font-family:var(--display);font-weight:600;font-size:24px;color:var(--teal);margin-bottom:20px;}
+    .pf-drops{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;}
+    .pf-drop{
+      display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+      min-height:150px;padding:18px;border:1.8px dashed var(--gold);border-radius:var(--radius-lg);
+      background:var(--cream);text-align:center;cursor:pointer;transition:background .2s;
+    }
+    .pf-drop:hover{background:var(--gold-pale);}
+    .pf-drop.has{border-style:solid;border-color:var(--success);background:#eef8f2;}
+    .pf-drop__icon{font-size:30px;}
+    .pf-drop__text{font-weight:600;color:var(--teal);font-size:15px;}
+    .pf-drop__sub{font-size:12px;color:var(--muted);}
+    .pf-preview__frame{position:relative;border-radius:var(--radius);overflow:hidden;background:#111;max-width:560px;}
+    .pf-preview__frame canvas,.pf-preview__frame img{display:block;width:100%;height:auto;}
+    .pf-lbl{
+      position:absolute;top:10px;padding:5px 11px;border-radius:100px;font-size:11.5px;font-weight:600;
+      background:rgba(255,255,255,.92);color:var(--teal);letter-spacing:.04em;
+    }
+    .pf-lbl--before{left:10px;}
+    .pf-lbl--after{right:10px;background:var(--gold);color:#fff;}
+    .pf-preview__frame.tb .pf-lbl--after{top:auto;bottom:10px;right:auto;left:10px;}
+    .pf-more{margin:0 0 24px;border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;background:var(--cream);}
+    .pf-more summary{cursor:pointer;font-weight:600;color:var(--teal);font-size:14px;}
+    .pf-more[open] summary{margin-bottom:16px;}
+    .pf-more .fgroup{margin-bottom:16px;}
+    .pf-more .finput{background:#fff;}
+    .switch{display:flex;align-items:center;gap:12px;cursor:pointer;font-size:14.5px;font-weight:500;margin-bottom:8px;}
+    .switch input{position:absolute;opacity:0;pointer-events:none;}
+    .switch__track{flex-shrink:0;width:48px;height:28px;border-radius:100px;background:var(--border);position:relative;transition:background .2s;}
+    .switch__track::after{content:'';position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.18);transition:transform .2s var(--ease-out);}
+    .switch input:checked + .switch__track{background:var(--gold-dark);}
+    .switch input:checked + .switch__track::after{transform:translateX(20px);}
+    .switch input:focus-visible + .switch__track{box-shadow:0 0 0 4px rgba(197,165,114,.3);}
+    .pf-msg{min-height:20px;margin:10px 0 12px;font-size:13.5px;font-weight:500;}
+    .pf-msg.err{color:var(--error);}
+    .pf-msg.ok{color:var(--success);}
+    .pf-actions{display:flex;gap:10px;flex-wrap:wrap;}
+    .pf-reset{margin-left:auto;}
+    @media (max-width:520px){ .pf-actions .bigbtn{flex:1 1 100%;} .pf-reset{margin-left:0;} }
+
+    /* ---------- портфолио: список ---------- */
+    .pf-filter{margin:0 0 10px;}
+    .pf-note{font-size:13px;color:var(--muted);margin-bottom:16px;}
+    .pf-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;}
+    .pcard{background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;}
+    .pcard.off{opacity:.55;}
+    .pcard__img{aspect-ratio:4/3;background:#111;}
+    .pcard__img img{width:100%;height:100%;object-fit:contain;}
+    .pcard__body{padding:14px 16px 16px;flex:1;display:flex;flex-direction:column;}
+    .pcard__badges{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;}
+    .badge{font-size:10.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:100px;background:var(--cream-soft);color:var(--muted);}
+    .badge--gold{background:var(--gold-pale);color:var(--gold-dark);}
+    .badge--new{background:#e8f7ef;color:var(--success);}
+    .badge--off{background:#fbe9e9;color:var(--error);}
+    .pcard__title{font-weight:600;font-size:14.5px;line-height:1.35;margin-bottom:12px;flex:1;}
+    .pcard__btns{display:flex;gap:6px;flex-wrap:wrap;}
+    .pcard__btns .hitem__btn{padding:9px 12px;}
+    .hitem__btn.on{background:var(--gold-pale);border-color:var(--gold);color:var(--gold-dark);}
+
+    /* ---------- цены ---------- */
+    .pr-search{margin-bottom:12px;background:#fff;}
+    .pr-sec{background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);margin-bottom:12px;box-shadow:var(--shadow);overflow:hidden;}
+    .pr-sec__head{display:flex;align-items:center;gap:12px;width:100%;padding:16px 18px;text-align:left;}
+    .pr-sec__title{flex:1;font-family:var(--display);font-size:20px;font-weight:600;color:var(--teal);line-height:1.2;}
+    .pr-sec__from{font-size:13px;color:var(--gold-dark);font-weight:600;white-space:nowrap;}
+    .pr-sec__chev{transition:transform .2s;color:var(--muted);}
+    .pr-sec.open .pr-sec__chev{transform:rotate(180deg);}
+    .pr-sec__body{padding:0 18px 18px;display:none;}
+    .pr-sec.open .pr-sec__body{display:block;}
+    .pr-group{font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-dark);margin:16px 0 4px;}
+    .pr-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--cream-soft);}
+    .pr-row:last-child{border-bottom:0;}
+    .pr-row__name{flex:1;min-width:0;font-size:14px;line-height:1.35;}
+    .pr-row__name small{display:block;color:var(--muted);font-size:12px;margin-top:2px;}
+    .pr-row--main .pr-row__name{font-weight:600;color:var(--teal);}
+    .pr-in{display:flex;align-items:center;gap:6px;flex-shrink:0;}
+    .pr-in input{
+      width:112px;padding:10px 12px;font:600 16px/1 var(--body);text-align:right;color:var(--ink);
+      background:var(--cream);border:1.4px solid var(--border);border-radius:12px;outline:none;
+    }
+    .pr-in input:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(197,165,114,.14);}
+    .pr-in input.changed{border-color:var(--gold-dark);background:var(--gold-pale);}
+    .pr-in input.bad{border-color:var(--error);}
+    .pr-in span{font-size:14px;color:var(--muted);}
+    .pr-in .pr-prefix{font-size:12.5px;}
+    .savebar{
+      position:sticky;bottom:12px;z-index:20;display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+      margin-top:18px;padding:12px 12px 12px 20px;border-radius:100px;
+      background:var(--teal-dark);color:#fff;box-shadow:var(--shadow-lg);
+    }
+    .savebar__text{flex:1;font-size:14px;font-weight:500;}
+    .savebar .bigbtn--plain{background:transparent;color:#fff;border-color:rgba(255,255,255,.3);}
+    @media (max-width:520px){
+      .savebar{border-radius:20px;padding:12px;}
+      .savebar__text{flex-basis:100%;text-align:center;}
+      .savebar .bigbtn{flex:1;}
+      .pr-in input{width:96px;}
+    }
+    .toast{
+      position:fixed;left:50%;top:16px;z-index:200;transform:translate(-50%,-30px);opacity:0;
+      padding:13px 20px;border-radius:100px;background:var(--teal-dark);color:#fff;font-size:14px;font-weight:500;
+      box-shadow:var(--shadow-lg);transition:all .3s var(--ease-out);pointer-events:none;max-width:calc(100% - 32px);text-align:center;
+    }
+    .toast.show{transform:translate(-50%,0);opacity:1;}
+    .toast.err{background:var(--error);}
   </style>
 </head>
 <body>
@@ -252,7 +388,7 @@
   <div class="lock" id="lock">
     <img class="lock__logo" src="assets/img/logo-wordmark.png" alt="Doctor Bobrova Cosmetology">
     <div class="lock__site">doctorbobrova.ru</div>
-    <h1 class="lock__title">Студия сертификатов</h1>
+    <h1 class="lock__title">Студия доктора</h1>
     <p class="lock__sub">Введите пин-код, чтобы продолжить</p>
     <div class="lock__dots" id="dots">
       <span class="lock__dot"></span><span class="lock__dot"></span><span class="lock__dot"></span>
@@ -280,12 +416,20 @@
     <header class="top">
       <div class="top__brand">
         <img class="top__logo" src="assets/img/logo-wordmark.png" alt="Doctor Bobrova Cosmetology">
-        <div class="top__title">Студия сертификатов
-          <small>подарочные сертификаты</small>
+        <div class="top__title">Студия доктора
+          <small>сертификаты · портфолио · цены</small>
         </div>
       </div>
       <button class="top__lock" id="lockBtn">Выйти</button>
     </header>
+
+    <nav class="tabs" id="tabs" role="tablist">
+      <button class="tabs__btn on" data-tab="gift" role="tab">🎁<span>Сертификаты</span></button>
+      <button class="tabs__btn" data-tab="portfolio" role="tab">📸<span>Портфолио</span></button>
+      <button class="tabs__btn" data-tab="prices" role="tab">₽<span>Цены</span></button>
+    </nav>
+
+    <section class="tab" id="tab-gift">
 
     <div class="cols">
       <!-- Форма -->
@@ -389,8 +533,148 @@
       <p id="histNote">Загружаю историю…</p>
       <div id="historyList"></div>
     </section>
+    </section><!-- /tab-gift -->
+
+    <!-- ============ Портфолио ============ -->
+    <section class="tab" id="tab-portfolio" hidden>
+      <div class="tabhead">
+        <div>
+          <h2>Портфолио на сайте</h2>
+          <p>Добавляйте работы «до/после» прямо с телефона — они сразу появятся в разделе «Работы». Водяной знак с логотипом ставится автоматически.</p>
+        </div>
+        <button class="bigbtn bigbtn--teal" id="pfAdd">＋ Добавить работу</button>
+      </div>
+
+      <div class="panel pf-form" id="pfForm" hidden>
+        <h3 class="pf-form__title" id="pfFormTitle">Новая работа</h3>
+
+        <div class="fgroup">
+          <span class="flabel">1. Фото</span>
+          <div id="pfPhotoPick">
+            <div class="chips" id="pfMode" style="margin:0 0 12px">
+              <button class="chip on" data-mode="one">Одно фото «до и после»</button>
+              <button class="chip" data-mode="two">Два отдельных фото</button>
+            </div>
+            <div class="pf-drops" id="pfDrops">
+              <label class="pf-drop" data-slot="0">
+                <input type="file" accept="image/*" hidden>
+                <span class="pf-drop__icon">📷</span>
+                <span class="pf-drop__text">Выбрать фото</span>
+                <span class="pf-drop__sub">из галереи или снять</span>
+              </label>
+              <label class="pf-drop" data-slot="1" hidden>
+                <input type="file" accept="image/*" hidden>
+                <span class="pf-drop__icon">📷</span>
+                <span class="pf-drop__text">Фото ПОСЛЕ</span>
+                <span class="pf-drop__sub">из галереи или снять</span>
+              </label>
+            </div>
+          </div>
+          <div class="pf-preview" id="pfPreview" hidden>
+            <div class="pf-preview__frame" id="pfFrame">
+              <canvas id="pfCanvas"></canvas>
+              <img id="pfCurrent" alt="">
+              <span class="pf-lbl pf-lbl--before">До</span>
+              <span class="pf-lbl pf-lbl--after">После</span>
+            </div>
+            <span class="flabel" style="margin:14px 0 8px">Где на фото «до»?</span>
+            <div class="chips" id="pfLayout" style="margin:0">
+              <button class="chip on" data-layout="lr">⬅ До слева · после справа</button>
+              <button class="chip" data-layout="tb">⬆ До сверху · после снизу</button>
+              <button class="chip" id="pfSwap" hidden>⇄ Поменять фото местами</button>
+            </div>
+            <button class="wish-suggest" id="pfRepick" style="margin-top:14px">↻ Выбрать другое фото</button>
+          </div>
+        </div>
+
+        <div class="fgroup">
+          <span class="flabel">2. Вид работы</span>
+          <div class="chips" id="pfCat" style="margin:0">
+            <button class="chip" data-cat="lips">💋 Губы</button>
+            <button class="chip" data-cat="face">✨ Лицо</button>
+            <button class="chip" data-cat="botox">💉 Ботулинотерапия</button>
+            <button class="chip" data-cat="lipo">🌿 Липолитики</button>
+          </div>
+        </div>
+
+        <div class="fgroup">
+          <label class="flabel" for="pfTitle">3. Название</label>
+          <input class="finput" id="pfTitle" maxlength="160" placeholder="Например: Контурная пластика губ — натуральный объём">
+        </div>
+
+        <div class="fgroup">
+          <label class="flabel" for="pfSummary">4. Коротко о работе <span class="opt">— 1–2 предложения</span></label>
+          <textarea class="finput" id="pfSummary" maxlength="500" placeholder="Что сделали и какой получился результат"></textarea>
+        </div>
+
+        <div class="fgroup">
+          <label class="flabel" for="pfDuration">Сколько заняло <span class="opt">— необязательно</span></label>
+          <input class="finput" id="pfDuration" maxlength="80" placeholder="1 визит · 40 мин">
+          <div class="chips" id="pfDurChips">
+            <button class="chip">1 визит · 30 мин</button>
+            <button class="chip">1 визит · 40 мин</button>
+            <button class="chip">1 визит · 60 мин</button>
+            <button class="chip">Курс 1–2 процедуры</button>
+          </div>
+        </div>
+
+        <details class="pf-more" id="pfMore">
+          <summary>Подробности для клиентов <span class="opt">— необязательно</span></summary>
+          <div class="fgroup"><label class="flabel" for="pfProblem">Проблема</label>
+            <textarea class="finput" id="pfProblem" maxlength="800" placeholder="С чем пришла клиентка"></textarea></div>
+          <div class="fgroup"><label class="flabel" for="pfSolution">Решение</label>
+            <textarea class="finput" id="pfSolution" maxlength="800" placeholder="Что и как делали"></textarea></div>
+          <div class="fgroup"><label class="flabel" for="pfMaterials">Препараты</label>
+            <input class="finput" id="pfMaterials" maxlength="800" placeholder="Например: филлер на гиалуроновой кислоте"></div>
+          <div class="fgroup"><label class="flabel" for="pfResult">Результат</label>
+            <textarea class="finput" id="pfResult" maxlength="800" placeholder="Что получилось, сколько держится эффект"></textarea></div>
+        </details>
+
+        <label class="switch">
+          <input type="checkbox" id="pfFeatured">
+          <span class="switch__track"></span>
+          <span>Показывать на главной странице <span class="opt" id="pfFeatNote"></span></span>
+        </label>
+
+        <p class="pf-msg" id="pfMsg" role="status"></p>
+        <div class="pf-actions">
+          <button class="bigbtn bigbtn--teal" id="pfSave">✓ Опубликовать на сайте</button>
+          <button class="bigbtn bigbtn--plain" id="pfCancel">Отмена</button>
+          <button class="bigbtn bigbtn--plain pf-reset" id="pfReset" hidden>↺ Вернуть как было</button>
+        </div>
+      </div>
+
+      <div class="chips pf-filter" id="pfFilter">
+        <button class="chip on" data-f="all">Все</button>
+        <button class="chip" data-f="lips">Губы</button>
+        <button class="chip" data-f="face">Лицо</button>
+        <button class="chip" data-f="botox">Ботулинотерапия</button>
+        <button class="chip" data-f="lipo">Липолитики</button>
+      </div>
+      <p class="pf-note" id="pfNote">Загружаю…</p>
+      <div class="pf-grid" id="pfGrid"></div>
+    </section>
+
+    <!-- ============ Цены ============ -->
+    <section class="tab" id="tab-prices" hidden>
+      <div class="tabhead">
+        <div>
+          <h2>Цены на сайте</h2>
+          <p>Поменяйте цифру и нажмите «Сохранить» — цена сразу обновится на сайте: в разделе «Услуги» и на главной. Нажмите на услугу, чтобы раскрыть её прайс.</p>
+        </div>
+      </div>
+      <input class="finput pr-search" id="prSearch" type="search" placeholder="🔍 Найти: например, Tesoro или межбровье" autocomplete="off">
+      <p class="pf-note" id="prNote">Загружаю прайс…</p>
+      <div id="prList"></div>
+      <div class="savebar" id="prBar" hidden>
+        <span class="savebar__text" id="prBarText">Изменено: 0</span>
+        <button class="bigbtn bigbtn--plain" id="prUndo">Отменить</button>
+        <button class="bigbtn bigbtn--gold" id="prSave">Сохранить цены</button>
+      </div>
+    </section>
   </div>
 
+  <script src="assets/js/portfolio.js"></script>
   <script>
   'use strict';
   /* ============================================================
@@ -633,6 +917,7 @@
 
     update(true);
     initHistory();
+    initStudio();
   }
 
   function flashLink(){
@@ -799,6 +1084,584 @@
       });
       listEl.appendChild(row);
     });
+  }
+
+  /* ============================================================
+     ВКЛАДКИ «ПОРТФОЛИО» И «ЦЕНЫ»
+     Правки хранятся на хостинге: gift-api.php → site-data/content.json
+     (+ фото в site-data/portfolio/). Сайт (assets/js/main.js) читает этот
+     файл и накладывает его поверх portfolio.js и цен из HTML.
+     ============================================================ */
+  var content = { prices:{}, cases:{} };
+  var contentLoaded = false;
+
+  function api(payload){
+    payload.pin = sessionStorage.getItem('vb_gift_auth') || '';
+    return fetch(API_URL, { method:'POST', body: JSON.stringify(payload) })
+      .then(function(r){ return r.json(); })
+      .then(function(d){
+        if(!d || !d.ok) throw new Error(d && d.error || 'api');
+        return d;
+      });
+  }
+  function setContent(c){
+    content = { prices: c.prices || {}, cases: c.cases || {} };
+    if(Array.isArray(content.prices)) content.prices = {};
+    if(Array.isArray(content.cases)) content.cases = {};
+    contentLoaded = true;
+  }
+  var ERR_TEXT = {
+    auth:'Пин-код не подошёл — выйдите и войдите снова.',
+    bad_photo:'Не получилось обработать фото. Попробуйте другое.',
+    no_photo:'Добавьте фото.',
+    bad_item:'Заполните вид работы и название.',
+    storage:'Сайт не смог сохранить файл. Попробуйте ещё раз чуть позже.'
+  };
+  function errText(e){
+    var code = e && e.message;
+    return ERR_TEXT[code] || 'Нет связи с сайтом. Проверьте интернет и попробуйте ещё раз.';
+  }
+  var toastEl = null, toastTimer = null;
+  function toast(text, isErr){
+    if(!toastEl){ toastEl = document.createElement('div'); toastEl.className = 'toast'; document.body.appendChild(toastEl); }
+    toastEl.textContent = text;
+    toastEl.classList.toggle('err', !!isErr);
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 3200);
+  }
+  function fmtNum(n){ return Number(n).toLocaleString('ru-RU').replace(/\s/g, ' '); }
+
+  /* ---------- вкладки ---------- */
+  function initStudio(){
+    var tabs = document.getElementById('tabs');
+    function show(id){
+      tabs.querySelectorAll('.tabs__btn').forEach(function(b){ b.classList.toggle('on', b.dataset.tab === id); });
+      ['gift', 'portfolio', 'prices'].forEach(function(t){
+        document.getElementById('tab-' + t).hidden = t !== id;
+      });
+      try{ sessionStorage.setItem('vb_studio_tab', id); }catch(e){}
+      if(id === 'portfolio') initPortfolio();
+      if(id === 'prices') initPrices();
+    }
+    tabs.addEventListener('click', function(e){
+      var b = e.target.closest('.tabs__btn'); if(!b) return;
+      show(b.dataset.tab);
+      window.scrollTo({ top:0, behavior:'smooth' });
+    });
+    var last = null;
+    try{ last = sessionStorage.getItem('vb_studio_tab'); }catch(e){}
+    if(last && last !== 'gift') show(last);
+  }
+
+  /* загрузка content (один раз; вкладки делят результат) */
+  var contentPromise = null;
+  function loadContent(){
+    if(!contentPromise){
+      contentPromise = api({ action:'content' })
+        .then(function(d){ setContent(d.content); return true; })
+        .catch(function(e){ contentPromise = null; throw e; });
+    }
+    return contentPromise;
+  }
+
+  /* ================= ПОРТФОЛИО ================= */
+  var CATS = { lips:'Губы', face:'Лицо', botox:'Ботулинотерапия', lipo:'Липолитики' };
+  var CAT_TITLE = {
+    lips:'Контурная пластика губ — ', face:'Контурная пластика лица — ',
+    botox:'Ботулинотерапия — ', lipo:'Липолитики — '
+  };
+  var pfInited = false, pfFilter = 'all';
+  var pf = null; /* состояние формы */
+
+  function builtInList(){ return window.VB_PORTFOLIO || []; }
+  function isBuiltIn(slug){ return builtInList().some(function(x){ return x.slug === slug; }); }
+
+  /* список как на сайте, но со скрытыми (помечены) */
+  function effectiveCases(){
+    var cases = content.cases;
+    var apply = function(item, o){
+      var r = Object.assign({}, item);
+      ['title','summary','duration','category','categoryLabel','layout','featured','details','image'].forEach(function(k){
+        if(o[k] !== undefined) r[k] = o[k];
+      });
+      r._hidden = !!o.hidden;
+      return r;
+    };
+    var own = Object.keys(cases).filter(function(s){ return cases[s].custom; })
+      .sort(function(a, b){ return (cases[b].ts || 0) - (cases[a].ts || 0); })
+      .map(function(s){ var r = apply({ slug:s }, cases[s]); r._custom = true; return r; });
+    var base = builtInList().map(function(x){
+      if(!cases[x.slug]) return Object.assign({}, x);
+      var r = apply(x, cases[x.slug]); r._edited = true; return r;
+    });
+    return own.concat(base);
+  }
+  function featuredCount(exceptSlug){
+    return effectiveCases().filter(function(x){ return x.featured && !x._hidden && x.slug !== exceptSlug; }).length;
+  }
+
+  function initPortfolio(){
+    if(pfInited) return; pfInited = true;
+    document.getElementById('pfAdd').addEventListener('click', function(){ openForm(null); });
+    document.getElementById('pfFilter').addEventListener('click', function(e){
+      var c = e.target.closest('.chip'); if(!c) return;
+      pfFilter = c.dataset.f;
+      this.querySelectorAll('.chip').forEach(function(x){ x.classList.toggle('on', x === c); });
+      renderPfList();
+    });
+    bindForm();
+    renderPfList();
+    loadContent().then(renderPfList).catch(function(e){
+      document.getElementById('pfNote').textContent = 'Не удалось связаться с сайтом: ' + errText(e) + ' Без связи изменения сохранить нельзя.';
+    });
+  }
+
+  function renderPfList(){
+    var grid = document.getElementById('pfGrid');
+    var all = effectiveCases();
+    var list = pfFilter === 'all' ? all : all.filter(function(x){ return x.category === pfFilter; });
+    var note = document.getElementById('pfNote');
+    if(contentLoaded){
+      note.textContent = 'Работ на сайте: ' + all.filter(function(x){ return !x._hidden; }).length +
+        ' · на главной: ' + featuredCount() + ' из 6. Нажмите ★, чтобы показать работу на главной; «Скрыть» — убрать с сайта.';
+    }
+    grid.innerHTML = '';
+    list.forEach(function(item){
+      var card = document.createElement('div');
+      card.className = 'pcard' + (item._hidden ? ' off' : '');
+      card.innerHTML =
+        '<div class="pcard__img"><img loading="lazy" alt=""></div>' +
+        '<div class="pcard__body">' +
+          '<div class="pcard__badges"></div>' +
+          '<div class="pcard__title"></div>' +
+          '<div class="pcard__btns">' +
+            '<button class="hitem__btn" data-act="edit">✏️ Изменить</button>' +
+            '<button class="hitem__btn' + (item.featured ? ' on' : '') + '" data-act="star" title="Показывать на главной">' + (item.featured ? '★ На главной' : '☆ На главную') + '</button>' +
+            (item._custom
+              ? '<button class="hitem__btn hitem__btn--del" data-act="del">Удалить</button>'
+              : '<button class="hitem__btn" data-act="hide">' + (item._hidden ? '👁 Показать' : 'Скрыть') + '</button>') +
+          '</div>' +
+        '</div>';
+      card.querySelector('img').src = item.image;
+      card.querySelector('.pcard__title').textContent = item.title || '—';
+      var badges = card.querySelector('.pcard__badges');
+      function badge(t, cls){ var s = document.createElement('span'); s.className = 'badge' + (cls ? ' ' + cls : ''); s.textContent = t; badges.appendChild(s); }
+      badge(CATS[item.category] || item.categoryLabel || '');
+      if(item._custom) badge('Добавлена вами', 'badge--new');
+      if(item._hidden) badge('Скрыта', 'badge--off');
+      card.querySelector('[data-act="edit"]').addEventListener('click', function(){ openForm(item); });
+      card.querySelector('[data-act="star"]').addEventListener('click', function(){
+        if(!item.featured && !item._hidden && featuredCount() >= 6){
+          toast('На главной уже 6 работ — сначала снимите ★ с другой.', true); return;
+        }
+        quickSave(item, { featured: !item.featured }, item.featured ? 'Убрано с главной' : 'Теперь на главной ★');
+      });
+      var del = card.querySelector('[data-act="del"]');
+      if(del) del.addEventListener('click', function(){
+        if(!confirm('Удалить работу «' + (item.title || '') + '» с сайта?')) return;
+        api({ action:'case_delete', slug:item.slug }).then(function(d){
+          setContent(d.content); renderPfList(); toast('Работа удалена');
+        }).catch(function(e){ toast(errText(e), true); });
+      });
+      var hide = card.querySelector('[data-act="hide"]');
+      if(hide) hide.addEventListener('click', function(){
+        quickSave(item, { hidden: !item._hidden }, item._hidden ? 'Работа снова на сайте' : 'Работа скрыта с сайта');
+      });
+      grid.appendChild(card);
+    });
+    if(!list.length) grid.innerHTML = '<div class="history__empty" style="grid-column:1/-1">В этой категории пока нет работ.</div>';
+  }
+
+  /* сохранить работу целиком: все поля текущего вида + изменения */
+  function caseData(item, patch){
+    var d = {
+      custom: !!item._custom,
+      hidden: !!item._hidden,
+      featured: !!item.featured,
+      title: item.title || '', summary: item.summary || '', duration: item.duration || '',
+      category: item.category, layout: item.layout || 'lr',
+      details: item.details || {}
+    };
+    return Object.assign(d, patch || {});
+  }
+  function quickSave(item, patch, okText){
+    if(!contentLoaded){ toast('Нет связи с сайтом — попробуйте ещё раз.', true); return; }
+    api({ action:'case_save', slug:item.slug, data: caseData(item, patch) }).then(function(d){
+      setContent(d.content); renderPfList(); toast(okText);
+    }).catch(function(e){ toast(errText(e), true); });
+  }
+
+  /* ---------- форма добавления / изменения ---------- */
+  var logoImg = null;
+  function getLogo(){
+    if(logoImg) return Promise.resolve(logoImg);
+    return new Promise(function(res){
+      var im = new Image();
+      im.onload = function(){ logoImg = im; res(im); };
+      im.onerror = function(){ res(null); };
+      im.src = 'assets/img/logo-wordmark.png';
+    });
+  }
+  function readImage(file){
+    return new Promise(function(res, rej){
+      var url = URL.createObjectURL(file);
+      var im = new Image();
+      im.onload = function(){ res(im); };
+      im.onerror = function(){ URL.revokeObjectURL(url); rej(new Error('bad_photo')); };
+      im.src = url;
+    });
+  }
+
+  function $id(id){ return document.getElementById(id); }
+
+  function bindForm(){
+    $id('pfMode').addEventListener('click', function(e){
+      var c = e.target.closest('.chip'); if(!c) return;
+      pf.mode = c.dataset.mode;
+      if(pf.mode === 'one') pf.imgs[1] = null;
+      syncPhotoUi(); compose();
+    });
+    $id('pfDrops').querySelectorAll('.pf-drop').forEach(function(drop){
+      var input = drop.querySelector('input');
+      input.addEventListener('change', function(){
+        var f = input.files && input.files[0]; if(!f) return;
+        var slot = Number(drop.dataset.slot);
+        readImage(f).then(function(im){
+          pf.imgs[slot] = im;
+          /* одно фото: «до/после» по форме кадра — широкое = рядом, высокое = друг под другом */
+          if(pf.mode === 'one') pf.layout = im.naturalWidth >= im.naturalHeight ? 'lr' : 'tb';
+          syncPhotoUi(); compose();
+        }).catch(function(){ formMsg('Это фото не открылось. Попробуйте другое (JPG или PNG).', true); });
+        input.value = '';
+      });
+    });
+    $id('pfLayout').addEventListener('click', function(e){
+      var c = e.target.closest('.chip'); if(!c) return;
+      if(c.id === 'pfSwap'){ pf.imgs.reverse(); }
+      else pf.layout = c.dataset.layout;
+      syncPhotoUi(); compose();
+    });
+    $id('pfRepick').addEventListener('click', function(){
+      pf.imgs = [null, null]; pf.picking = true; syncPhotoUi();
+    });
+    $id('pfCat').addEventListener('click', function(e){
+      var c = e.target.closest('.chip'); if(!c) return;
+      pf.category = c.dataset.cat;
+      var t = $id('pfTitle');
+      /* подставляем начало названия, если поле пустое или там старая заготовка */
+      var isStub = !t.value.trim() || Object.keys(CAT_TITLE).some(function(k){ return t.value === CAT_TITLE[k]; });
+      if(isStub){ t.value = CAT_TITLE[pf.category]; }
+      syncCatUi();
+      if(isStub){ t.focus(); t.setSelectionRange(t.value.length, t.value.length); }
+    });
+    $id('pfDurChips').addEventListener('click', function(e){
+      var c = e.target.closest('.chip'); if(!c) return;
+      $id('pfDuration').value = c.textContent;
+    });
+    $id('pfFeatured').addEventListener('change', function(){
+      if(this.checked && featuredCount(pf.slug) >= 6){
+        this.checked = false;
+        formMsg('На главной уже 6 работ — сначала снимите ★ с другой в списке ниже.', true);
+      }
+    });
+    $id('pfCancel').addEventListener('click', closeForm);
+    $id('pfSave').addEventListener('click', saveForm);
+    $id('pfReset').addEventListener('click', function(){
+      if(!confirm('Вернуть эту работу в исходный вид (как было на сайте изначально)?')) return;
+      api({ action:'case_delete', slug:pf.slug }).then(function(d){
+        setContent(d.content); renderPfList(); closeForm(); toast('Работа возвращена в исходный вид');
+      }).catch(function(e){ formMsg(errText(e), true); });
+    });
+  }
+
+  function openForm(item){
+    pf = {
+      slug: item ? item.slug : 'my-' + Date.now().toString(36),
+      item: item, isNew: !item,
+      mode:'one', imgs:[null, null], picking: !item,
+      layout: item ? (item.layout || 'lr') : 'lr',
+      category: item ? item.category : null
+    };
+    $id('pfFormTitle').textContent = item ? 'Изменить работу' : 'Новая работа';
+    $id('pfTitle').value = item ? item.title || '' : '';
+    $id('pfSummary').value = item ? item.summary || '' : '';
+    $id('pfDuration').value = item ? item.duration || '' : '';
+    var d = (item && item.details) || {};
+    $id('pfProblem').value = d.problem || '';
+    $id('pfSolution').value = d.solution || '';
+    $id('pfMaterials').value = d.materials || '';
+    $id('pfResult').value = d.result || '';
+    $id('pfMore').open = !!(d.problem || d.solution || d.materials || d.result);
+    $id('pfFeatured').checked = item ? !!item.featured : false;
+    $id('pfFeatNote').textContent = '— максимум 6 работ';
+    $id('pfReset').hidden = !(item && !item._custom && item._edited);
+    $id('pfSave').textContent = item ? '✓ Сохранить изменения' : '✓ Опубликовать на сайте';
+    if(item){ $id('pfCurrent').src = item.image; }
+    formMsg('');
+    syncPhotoUi(); syncCatUi();
+    $id('pfForm').hidden = false;
+    $id('pfAdd').hidden = true;
+    $id('pfForm').scrollIntoView({ behavior:'smooth', block:'start' });
+  }
+  function closeForm(){
+    $id('pfForm').hidden = true;
+    $id('pfAdd').hidden = false;
+    pf = null;
+  }
+  function formMsg(text, isErr){
+    var el = $id('pfMsg');
+    el.textContent = text || '';
+    el.className = 'pf-msg' + (text ? (isErr ? ' err' : ' ok') : '');
+  }
+  function syncCatUi(){
+    $id('pfCat').querySelectorAll('.chip').forEach(function(c){ c.classList.toggle('on', c.dataset.cat === pf.category); });
+  }
+  function hasNewPhoto(){ return pf.mode === 'one' ? !!pf.imgs[0] : !!(pf.imgs[0] && pf.imgs[1]); }
+  function syncPhotoUi(){
+    var two = pf.mode === 'two';
+    $id('pfMode').querySelectorAll('.chip').forEach(function(c){ c.classList.toggle('on', c.dataset.mode === pf.mode); });
+    var drops = $id('pfDrops').querySelectorAll('.pf-drop');
+    drops[0].querySelector('.pf-drop__text').textContent = two ? 'Фото ДО' : 'Выбрать фото';
+    drops[1].hidden = !two;
+    drops.forEach(function(dr, i){
+      dr.classList.toggle('has', !!pf.imgs[i]);
+      if(pf.imgs[i]) dr.querySelector('.pf-drop__icon').textContent = '✓';
+      else dr.querySelector('.pf-drop__icon').textContent = '📷';
+    });
+    var ready = hasNewPhoto();
+    /* выбор фото — пока нет готового кадра; превью — когда есть новый или старый */
+    $id('pfPhotoPick').hidden = !(pf.picking && !ready);
+    $id('pfPreview').hidden = !(ready || (!pf.isNew && !pf.picking));
+    $id('pfCanvas').hidden = !ready;
+    $id('pfCurrent').hidden = ready;
+    $id('pfFrame').classList.toggle('tb', pf.layout === 'tb');
+    $id('pfLayout').querySelectorAll('[data-layout]').forEach(function(c){ c.classList.toggle('on', c.dataset.layout === pf.layout); });
+    $id('pfSwap').hidden = !(two && ready);
+    $id('pfRepick').textContent = pf.isNew || ready ? '↻ Выбрать другое фото' : '↻ Заменить фото';
+  }
+
+  /* склейка (если два фото) + уменьшение + водяной знак → canvas */
+  var MAX_SIDE = 2000;
+  function compose(){
+    if(!pf || !hasNewPhoto()) return;
+    var cv = $id('pfCanvas'), ctx = cv.getContext('2d');
+    var a = pf.imgs[0], b = pf.imgs[1];
+    if(pf.mode === 'one'){
+      var k = Math.min(1, MAX_SIDE / Math.max(a.naturalWidth, a.naturalHeight));
+      cv.width = Math.round(a.naturalWidth * k); cv.height = Math.round(a.naturalHeight * k);
+      ctx.drawImage(a, 0, 0, cv.width, cv.height);
+    } else {
+      var gap = 6, lr = pf.layout === 'lr';
+      /* оба фото к одной высоте (рядом) или ширине (друг под другом) */
+      var side = lr ? Math.min(a.naturalHeight, b.naturalHeight) : Math.min(a.naturalWidth, b.naturalWidth);
+      var sa = side / (lr ? a.naturalHeight : a.naturalWidth), sb = side / (lr ? b.naturalHeight : b.naturalWidth);
+      var aw = a.naturalWidth * sa, ah = a.naturalHeight * sa, bw = b.naturalWidth * sb, bh = b.naturalHeight * sb;
+      var W = lr ? aw + gap + bw : side, H = lr ? side : ah + gap + bh;
+      var k2 = Math.min(1, MAX_SIDE / Math.max(W, H));
+      cv.width = Math.round(W * k2); cv.height = Math.round(H * k2);
+      ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, cv.width, cv.height);
+      ctx.drawImage(a, 0, 0, aw * k2, ah * k2);
+      if(lr) ctx.drawImage(b, (aw + gap) * k2, 0, bw * k2, bh * k2);
+      else ctx.drawImage(b, 0, (ah + gap) * k2, bw * k2, bh * k2);
+    }
+    getLogo().then(function(logo){ if(logo) drawWatermark(cv, logo); });
+  }
+  /* как scripts/watermark.py: белый вордмарк ~26% ширины, правый нижний угол, лёгкая тень */
+  function drawWatermark(cv, logo){
+    var W = cv.width, H = cv.height;
+    var w = Math.max(1, Math.round(W * 0.26)), h = Math.round(logo.naturalHeight * w / logo.naturalWidth);
+    var m = Math.round(W * 0.04), x = W - w - m, y = H - h - m;
+    function tinted(color, alpha){
+      var t = document.createElement('canvas'); t.width = w; t.height = h;
+      var c = t.getContext('2d');
+      c.drawImage(logo, 0, 0, w, h);
+      c.globalCompositeOperation = 'source-in';
+      c.fillStyle = color; c.globalAlpha = alpha; c.fillRect(0, 0, w, h);
+      return t;
+    }
+    var ctx = cv.getContext('2d');
+    ctx.drawImage(tinted('#000', 0.45), x + 2, y + 2);
+    ctx.drawImage(tinted('#fff', 0.55), x, y);
+  }
+
+  function saveForm(){
+    if(!contentLoaded){ formMsg('Нет связи с сайтом — сохранить пока нельзя. Проверьте интернет.', true); return; }
+    var title = $id('pfTitle').value.trim();
+    if(pf.isNew && !hasNewPhoto()){ formMsg(pf.mode === 'two' ? 'Добавьте оба фото: «до» и «после».' : 'Добавьте фото.', true); return; }
+    if(!pf.category){ formMsg('Выберите вид работы.', true); return; }
+    if(!title || Object.keys(CAT_TITLE).some(function(k){ return title === CAT_TITLE[k].trim(); })){
+      formMsg('Допишите название работы.', true); $id('pfTitle').focus(); return;
+    }
+    var base = pf.item || { _custom:true };
+    var data = caseData(base, {
+      custom: !!base._custom,
+      featured: $id('pfFeatured').checked,
+      title: title,
+      summary: $id('pfSummary').value.trim(),
+      duration: $id('pfDuration').value.trim(),
+      category: pf.category,
+      layout: pf.layout,
+      details: {
+        problem: $id('pfProblem').value.trim(), solution: $id('pfSolution').value.trim(),
+        materials: $id('pfMaterials').value.trim(), result: $id('pfResult').value.trim()
+      }
+    });
+    var payload = { action:'case_save', slug:pf.slug, data:data };
+    var wasNew = pf.isNew;
+    var btn = $id('pfSave'), btnText = btn.textContent;
+    btn.disabled = true; btn.textContent = 'Сохраняю…';
+    var ready = hasNewPhoto() ? getLogo() : Promise.resolve();
+    ready.then(function(){
+      if(hasNewPhoto()) payload.photo = $id('pfCanvas').toDataURL('image/jpeg', 0.86);
+      formMsg(payload.photo ? 'Загружаю фото на сайт…' : '');
+      return api(payload);
+    }).then(function(d){
+      setContent(d.content);
+      pfFilter = 'all';
+      $id('pfFilter').querySelectorAll('.chip').forEach(function(x){ x.classList.toggle('on', x.dataset.f === 'all'); });
+      renderPfList(); closeForm();
+      toast(wasNew ? 'Готово! Работа опубликована на сайте ✓' : 'Сохранено на сайте ✓');
+      $id('pfGrid').scrollIntoView({ behavior:'smooth', block:'start' });
+    }).catch(function(e){
+      formMsg(errText(e), true);
+    }).then(function(){ btn.disabled = false; btn.textContent = btnText; });
+  }
+
+  /* ================= ЦЕНЫ ================= */
+  /* Прайс берётся прямо со страницы services.html: каждая цена там
+     помечена data-price="<id>". Здесь — только новые числа по этим id. */
+  var prInited = false, prItems = [], prDefaults = {};
+
+  function initPrices(){
+    if(prInited) return; prInited = true;
+    var note = $id('prNote');
+    fetch('services.html', { cache:'no-cache' }).then(function(r){ return r.text(); }).then(function(html){
+      var doc = new DOMParser().parseFromString(html, 'text/html');
+      doc.querySelectorAll('.acc-item').forEach(function(sec){
+        var head = sec.querySelector('.acc-head__price [data-price]');
+        var s = {
+          title: (sec.querySelector('.acc-head__title') || {}).textContent || '',
+          main: head ? { id: head.dataset.price, name:'Цена «от» в заголовке услуги', sub:'показывается и на главной' } : null,
+          groups: []
+        };
+        sec.querySelectorAll('.price-group').forEach(function(g){
+          var grp = { title: (g.querySelector('.price-group__title') || {}).textContent || '', rows: [] };
+          g.querySelectorAll('.price-row').forEach(function(row){
+            var p = row.querySelector('[data-price]'); if(!p) return;
+            var sub = row.querySelector('.price-row__sub');
+            grp.rows.push({ id: p.dataset.price, name: row.querySelector('.price-row__name').textContent, sub: sub ? sub.textContent : '' });
+          });
+          if(grp.rows.length) s.groups.push(grp);
+        });
+        prItems.push(s);
+      });
+      doc.querySelectorAll('[data-price]').forEach(function(el){
+        prDefaults[el.dataset.price] = Number(el.textContent.replace(/\D/g, ''));
+      });
+      return loadContent();
+    }).then(function(){
+      note.textContent = '';
+      renderPrices();
+    }).catch(function(e){
+      note.textContent = prItems.length ? 'Не удалось связаться с сайтом: ' + errText(e) : 'Не удалось загрузить прайс. Обновите страницу.';
+      if(prItems.length) renderPrices();
+    });
+
+    $id('prSearch').addEventListener('input', filterPrices);
+    $id('prUndo').addEventListener('click', function(){ renderPrices(); });
+    $id('prSave').addEventListener('click', savePrices);
+  }
+  function currentPrice(id){ return Number(content.prices[id]) || prDefaults[id] || 0; }
+
+  function renderPrices(){
+    var list = $id('prList'); list.innerHTML = '';
+    prItems.forEach(function(s, si){
+      var sec = document.createElement('div');
+      sec.className = 'pr-sec';
+      sec.innerHTML = '<button class="pr-sec__head" type="button"><span class="pr-sec__title"></span>' +
+        '<span class="pr-sec__from"></span><svg class="pr-sec__chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button>' +
+        '<div class="pr-sec__body"></div>';
+      sec.querySelector('.pr-sec__title').textContent = s.title;
+      if(s.main) sec.querySelector('.pr-sec__from').textContent = 'от ' + fmtNum(currentPrice(s.main.id)) + ' ₽';
+      sec.querySelector('.pr-sec__head').addEventListener('click', function(){ sec.classList.toggle('open'); });
+      var body = sec.querySelector('.pr-sec__body');
+      if(s.main) body.appendChild(priceRow(s.main, true));
+      s.groups.forEach(function(g){
+        var h = document.createElement('div'); h.className = 'pr-group'; h.textContent = g.title; body.appendChild(h);
+        g.rows.forEach(function(r){ body.appendChild(priceRow(r)); });
+      });
+      if(si === 0) sec.classList.add('open');
+      list.appendChild(sec);
+    });
+    syncBar(); filterPrices();
+  }
+  function priceRow(r, isMain){
+    var row = document.createElement('div');
+    row.className = 'pr-row' + (isMain ? ' pr-row--main' : '');
+    row.innerHTML = '<div class="pr-row__name"><span></span><small></small></div>' +
+      '<label class="pr-in">' + (isMain ? '<span class="pr-prefix">от</span>' : '') +
+      '<input type="text" inputmode="numeric" autocomplete="off"><span>₽</span></label>';
+    row.querySelector('.pr-row__name span').textContent = r.name;
+    row.querySelector('small').textContent = r.sub || '';
+    var inp = row.querySelector('input');
+    inp.dataset.id = r.id;
+    inp.dataset.orig = currentPrice(r.id);
+    inp.setAttribute('aria-label', r.name);
+    inp.value = fmtNum(currentPrice(r.id));
+    inp.addEventListener('focus', function(){ setTimeout(function(){ inp.select(); }, 0); });
+    inp.addEventListener('input', function(){
+      var n = inp.value.replace(/\D/g, '');
+      inp.value = n ? fmtNum(Number(n)) : '';
+      /* одна и та же цена «от» может стоять в нескольких местах — синхронизируем */
+      document.querySelectorAll('#prList input[data-id="' + r.id + '"]').forEach(function(o){ if(o !== inp) o.value = inp.value; });
+      syncBar();
+    });
+    return row;
+  }
+  function priceInputs(){ return Array.prototype.slice.call(document.querySelectorAll('#prList input[data-id]')); }
+  function syncBar(){
+    var changed = {};
+    priceInputs().forEach(function(inp){
+      var v = Number(inp.value.replace(/\D/g, ''));
+      var ch = v !== Number(inp.dataset.orig);
+      inp.classList.toggle('changed', ch && v > 0);
+      inp.classList.toggle('bad', !v);
+      if(ch) changed[inp.dataset.id] = 1;
+    });
+    var n = Object.keys(changed).length;
+    $id('prBar').hidden = !n;
+    $id('prBarText').textContent = 'Изменено цен: ' + n;
+  }
+  function filterPrices(){
+    var q = $id('prSearch').value.trim().toLowerCase();
+    document.querySelectorAll('#prList .pr-sec').forEach(function(sec){
+      var any = false;
+      sec.querySelectorAll('.pr-row').forEach(function(row){
+        var hit = !q || row.textContent.toLowerCase().indexOf(q) >= 0 ||
+          sec.querySelector('.pr-sec__title').textContent.toLowerCase().indexOf(q) >= 0;
+        row.hidden = !hit; if(hit) any = true;
+      });
+      sec.hidden = !any;
+      if(q && any) sec.classList.add('open');
+    });
+  }
+  function savePrices(){
+    var inputs = priceInputs();
+    if(inputs.some(function(i){ return !Number(i.value.replace(/\D/g, '')); })){
+      toast('Есть пустая цена — впишите число.', true); return;
+    }
+    /* на сервер — только отличия от цен в services.html */
+    var prices = {};
+    inputs.forEach(function(i){
+      var v = Number(i.value.replace(/\D/g, ''));
+      if(v !== prDefaults[i.dataset.id]) prices[i.dataset.id] = v;
+    });
+    var btn = $id('prSave'); btn.disabled = true; btn.textContent = 'Сохраняю…';
+    api({ action:'prices_save', prices:prices }).then(function(d){
+      setContent(d.content); renderPrices(); toast('Цены обновлены на сайте ✓');
+    }).catch(function(e){ toast(errText(e), true); })
+      .then(function(){ btn.disabled = false; btn.textContent = 'Сохранить цены'; });
   }
 
   /* ---------- автологин в рамках сессии ---------- */

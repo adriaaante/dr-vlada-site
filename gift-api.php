@@ -12,6 +12,18 @@
      action=delete, k     → удалить запись
    Ответ: {ok:true, list:[...]} | {ok:false, error:'...'}
 
+   Контент сайта (вкладки «Портфолио» и «Цены» в студии) — отдельно,
+   в site-data/ (папка ПУБЛИЧНАЯ: сайт читает site-data/content.json,
+   фото работ лежат в site-data/portfolio/; в deploy она тоже в
+   исключениях rsync):
+     action=content                       → текущий content
+     action=prices_save, prices:{id:число} → заменить цены
+     action=case_save, slug, data:{}, photo?:'data:image/jpeg;base64,…'
+                                          → добавить/изменить работу
+     action=case_delete, slug             → удалить свою работу / сбросить
+                                            правки встроенной
+   Ответ: {ok:true, content:{prices:{}, cases:{}}}
+
    Авторизация — пин студии (сравнивается sha256-хэш).
    ============================================================ */
 
@@ -52,6 +64,123 @@ if (!is_file($dir . '/.htaccess')) {
     file_put_contents($dir . '/.htaccess',
         "<IfModule mod_authz_core.c>\nRequire all denied\n</IfModule>\n" .
         "<IfModule !mod_authz_core.c>\nDeny from all\n</IfModule>\n");
+}
+
+if (in_array($req['action'] ?? '', ['content', 'prices_save', 'case_save', 'case_delete'], true)) {
+    handleContent($req);
+}
+
+/* ================= Контент сайта: портфолио и цены ================= */
+function handleContent($req) {
+    $dir = __DIR__ . '/site-data';
+    $photoDir = $dir . '/portfolio';
+    if (!is_dir($photoDir) && !mkdir($photoDir, 0755, true)) {
+        out(['ok' => false, 'error' => 'storage']);
+    }
+    /* папка публичная (картинки и JSON), но исполнять в ней ничего нельзя */
+    if (!is_file($dir . '/.htaccess')) {
+        file_put_contents($dir . '/.htaccess',
+            "Options -Indexes\n" .
+            "<FilesMatch \"\\.(php|phtml|phar|pl|py|cgi|sh)$\">\n" .
+            "  <IfModule mod_authz_core.c>\n  Require all denied\n  </IfModule>\n" .
+            "  <IfModule !mod_authz_core.c>\n  Deny from all\n  </IfModule>\n" .
+            "</FilesMatch>\n");
+    }
+    $file = $dir . '/content.json';
+    $fp = fopen($file, 'c+');
+    if (!$fp || !flock($fp, LOCK_EX)) out(['ok' => false, 'error' => 'storage']);
+    $c = json_decode(stream_get_contents($fp) ?: '', true);
+    if (!is_array($c)) $c = [];
+    if (!isset($c['prices']) || !is_array($c['prices'])) $c['prices'] = [];
+    if (!isset($c['cases'])  || !is_array($c['cases']))  $c['cases']  = [];
+    if (!$c['prices']) $c['prices'] = new stdClass();   /* {} в JSON, не [] */
+    $cases = (array)$c['cases'];
+
+    $action = $req['action'];
+    $slug = (string)($req['slug'] ?? '');
+    $slugOk = (bool)preg_match('/^[a-z0-9][a-z0-9-]{0,59}$/', $slug);
+
+    if ($action === 'prices_save') {
+        $p = [];
+        foreach ((array)($req['prices'] ?? []) as $id => $v) {
+            if (!preg_match('/^[a-z0-9-]{1,60}$/', (string)$id)) continue;
+            $n = (int)$v;
+            if ($n > 0 && $n < 10000000) $p[$id] = $n;
+        }
+        $c['prices'] = $p ?: new stdClass();
+    } elseif ($action === 'case_save') {
+        if (!$slugOk) out(['ok' => false, 'error' => 'bad_slug']);
+        $old = $cases[$slug] ?? [];
+        $item = cleanCase($req['data'] ?? [], $old);
+        if (!$item) out(['ok' => false, 'error' => 'bad_item']);
+        $photo = (string)($req['photo'] ?? '');
+        if ($photo !== '') {
+            if (!preg_match('#^data:image/jpeg;base64,#', $photo)) out(['ok' => false, 'error' => 'bad_photo']);
+            $bin = base64_decode(substr($photo, strpos($photo, ',') + 1), true);
+            if ($bin === false || strlen($bin) > 6 * 1024 * 1024) out(['ok' => false, 'error' => 'bad_photo']);
+            $info = @getimagesizefromstring($bin);
+            if (!$info || $info[2] !== IMAGETYPE_JPEG) out(['ok' => false, 'error' => 'bad_photo']);
+            /* имя с меткой времени — замена фото не застревает в кэше браузера */
+            $name = $slug . '-' . time() . '.jpg';
+            if (file_put_contents($photoDir . '/' . $name, $bin) === false) out(['ok' => false, 'error' => 'storage']);
+            removeOwnPhoto($old['image'] ?? '', $dir);
+            $item['image'] = 'site-data/portfolio/' . $name;
+        }
+        if (!empty($item['custom']) && empty($item['image'])) out(['ok' => false, 'error' => 'no_photo']);
+        $cases[$slug] = $item;
+    } elseif ($action === 'case_delete') {
+        if (!$slugOk) out(['ok' => false, 'error' => 'bad_slug']);
+        removeOwnPhoto($cases[$slug]['image'] ?? '', $dir);
+        unset($cases[$slug]);
+    }
+    $c['cases'] = $cases ?: new stdClass();
+
+    if ($action !== 'content') {
+        ftruncate($fp, 0);
+        rewind($fp);
+        fwrite($fp, json_encode($c, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
+        fflush($fp);
+    }
+    flock($fp, LOCK_UN);
+    fclose($fp);
+    out(['ok' => true, 'content' => $c]);
+}
+
+/* фото удаляем только из site-data/portfolio — встроенные из assets не трогаем */
+function removeOwnPhoto($img, $dir) {
+    if (preg_match('#^site-data/portfolio/([a-z0-9-]+\.jpg)$#', (string)$img, $m)) {
+        @unlink($dir . '/portfolio/' . $m[1]);
+    }
+}
+
+function cleanCase($x, $old) {
+    if (!is_array($x)) return null;
+    $t = function ($v, $max) { return mb_substr(trim((string)$v), 0, $max); };
+    $cats = ['lips' => 'Губы', 'face' => 'Лицо', 'botox' => 'Ботулинотерапия', 'lipo' => 'Липолитики'];
+    $item = [
+        'custom'   => !empty($x['custom']) || !empty($old['custom']),
+        'hidden'   => !empty($x['hidden']),
+        'featured' => !empty($x['featured']),
+        'ts'       => (int)($old['ts'] ?? round(microtime(true) * 1000)),
+    ];
+    if (isset($old['image'])) $item['image'] = $old['image'];
+    foreach (['title' => 160, 'summary' => 500, 'duration' => 80] as $k => $max) {
+        if (isset($x[$k])) $item[$k] = $t($x[$k], $max);
+    }
+    if (isset($x['category']) && isset($cats[$x['category']])) {
+        $item['category'] = $x['category'];
+        $item['categoryLabel'] = $cats[$x['category']];
+    }
+    if (isset($x['layout'])) $item['layout'] = $x['layout'] === 'tb' ? 'tb' : 'lr';
+    if (isset($x['details']) && is_array($x['details'])) {
+        $d = [];
+        foreach (['problem', 'solution', 'materials', 'result'] as $k) {
+            $d[$k] = $t($x['details'][$k] ?? '', 800);
+        }
+        $item['details'] = $d;
+    }
+    if ($item['custom'] && (empty($item['title']) || empty($item['category']))) return null;
+    return $item;
 }
 
 /* запись только нужных полей — ничего лишнего в хранилище не попадает */
