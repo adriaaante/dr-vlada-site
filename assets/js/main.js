@@ -187,7 +187,10 @@
 
   /* -------- Правки из студии доктора (studio.html) --------
      Студия сохраняет на хостинге site-data/content.json:
-       prices: { 'fillers-1-1': 15000, ... } — числа для [data-price]
+       services: { sections: [...] } — весь прайс «Услуг» (разделы → группы →
+               услуги); перерисовывает .acc-item на services.html, а цены
+               «от» ставит во все [data-price="<id раздела>"] (и на главной)
+       prices: { 'fillers-1-1': 15000, ... } — от прежней версии студии
        cases:  { slug: {...} } — новые работы (custom) и правки встроенных
                из portfolio.js (hidden / featured / тексты / фото).
      Файла нет (локальный запуск, ничего не меняли) — сайт как в репо. */
@@ -197,7 +200,9 @@
       .then(r => (r.ok ? r.json() : null))
       .then(c => {
         if (!c) return;
-        applyPrices(c.prices || {});
+        const sections = c.services && c.services.sections;
+        if (Array.isArray(sections) && sections.length) renderServices(sections);
+        else applyPrices(c.prices || {});
         if (c.cases && Object.keys(c.cases).length) {
           window.VB_PORTFOLIO = mergeCases(window.VB_PORTFOLIO || [], c.cases);
           renderPortfolio();
@@ -208,9 +213,98 @@
   function applyPrices(prices) {
     $$('[data-price]').forEach(el => {
       const v = Number(prices[el.getAttribute('data-price')]);
-      if (v > 0) el.textContent = v.toLocaleString('ru-RU').replace(/\s/g, ' ');
+      if (v > 0) el.textContent = fmtPrice(v);
     });
   }
+  const fmtPrice = n => Number(n).toLocaleString('ru-RU').replace(/\s/g, ' ');
+  const SVC_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>';
+  const SVC_CHEVRON = '<svg class="acc-head__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>';
+
+  function renderServices(sections) {
+    const fromMap = {};
+    sections.forEach(s => {
+      if (!s || !/^[a-z][a-z0-9-]*$/.test(s.id || '')) return;
+      fromMap[s.id] = s.from;
+      let item = document.getElementById(s.id);
+      if (item && !item.classList.contains('acc-item')) return;
+      if (!item) {
+        if (!s.custom) return;
+        const acc = $(`#${s.block === 'peels' ? 'peels' : 'injection'} .accordion`);
+        if (!acc) return;
+        item = document.createElement('article');
+        item.className = 'acc-item';
+        item.id = s.id;
+        item.innerHTML = `<button class="acc-head" type="button" aria-expanded="false">
+            <span class="acc-head__icon">${SVC_ICON}</span>
+            <span class="acc-head__main"><span class="acc-head__title"></span><span class="acc-head__sub"></span></span>
+            <span class="acc-head__price"></span>${SVC_CHEVRON}
+          </button>
+          <div class="acc-panel" role="region"><div class="acc-panel__inner"><div class="acc-body"></div></div></div>`;
+        acc.appendChild(item);
+        const head = $('.acc-head', item);
+        head.addEventListener('click', () => {
+          const open = !item.classList.contains('is-open');
+          item.classList.toggle('is-open', open);
+          head.setAttribute('aria-expanded', String(open));
+        });
+      }
+      item.style.display = s.hidden ? 'none' : '';
+      svcChip(s, item);
+      const title = $('.acc-head__title', item);
+      if (title) title.textContent = s.title || '';
+      const sub = $('.acc-head__sub', item);
+      if (sub) { sub.textContent = s.sub || ''; sub.style.display = s.sub ? '' : 'none'; }
+      const price = $('.acc-head__price', item);
+      if (price) {
+        price.innerHTML = s.from
+          ? `от <span data-price="${esc(s.id)}">${fmtPrice(s.from)}</span> ₽${s.unit ? `<small>${esc(s.unit)}</small>` : ''}`
+          : '';
+      }
+      const body = $('.acc-body', item);
+      if (!body) return;
+      if (s.custom) body.innerHTML = s.desc ? `<p class="acc-desc">${esc(s.desc)}</p>` : '';
+      $$('.price-group', body).forEach(g => g.remove());
+      body.insertAdjacentHTML('beforeend', (s.groups || []).map(groupHTML).join(''));
+    });
+    applyPrices(fromMap);
+  }
+  /* кнопка раздела в ленте быстрого перехода (.svc-jump) */
+  function svcChip(s, item) {
+    const row = $('.svc-jump__row');
+    if (!row) return;
+    let chip = $$('.svc-jump__chip', row).find(c => c.getAttribute('href') === '#' + s.id);
+    if (!chip && s.custom) {
+      chip = document.createElement('a');
+      chip.className = 'svc-jump__chip';
+      chip.href = '#' + s.id;
+      chip.textContent = s.title || '';
+      chip.addEventListener('click', (e) => {
+        e.preventDefault();
+        item.classList.add('is-open');
+        $('.acc-head', item).setAttribute('aria-expanded', 'true');
+        const header = $('.header'), bar = $('.svc-jump');
+        const off = (header ? header.offsetHeight : 0) + (bar ? bar.offsetHeight : 0) + 14;
+        window.scrollTo({ top: Math.max(0, item.getBoundingClientRect().top + window.scrollY - off), behavior: 'smooth' });
+      });
+      row.appendChild(chip);
+    }
+    if (chip) chip.style.display = s.hidden ? 'none' : '';
+  }
+
+  function groupHTML(g) {
+    const id = /^[a-z0-9-]+$/.test(g.anchor || '') ? ` id="${g.anchor}"` : '';
+    const rows = (g.rows || []).map(r => {
+      const rid = /^[a-z0-9-]+$/.test(r.anchor || '') ? ` id="${r.anchor}"` : '';
+      return `<li class="price-row"${rid}><span class="price-row__name">${esc(r.name)}</span>` +
+        `<span class="price-row__lead"></span>` +
+        `<span class="price-row__price">${r.price ? fmtPrice(r.price) + ' ₽' : 'по запросу'}</span>` +
+        (r.sub ? `<span class="price-row__sub">${esc(r.sub)}</span>` : '') + `</li>`;
+    }).join('');
+    return `<div class="price-group"${id}>` +
+      (g.title ? `<h4 class="price-group__title">${esc(g.title)}</h4>` : '') +
+      `<ul class="price-rows">${rows}</ul></div>`;
+  }
+
   function mergeCases(base, cases) {
     const okImg = s => typeof s === 'string' &&
       /^(assets\/img\/portfolio\/|site-data\/portfolio\/)[\w\/.-]+\.(jpe?g|png|webp|svg)$/.test(s);

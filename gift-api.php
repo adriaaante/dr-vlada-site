@@ -17,12 +17,14 @@
    фото работ лежат в site-data/portfolio/; в deploy она тоже в
    исключениях rsync):
      action=content                       → текущий content
-     action=prices_save, prices:{id:число} → заменить цены
+     action=services_save, sections:[...] → весь прайс страницы «Услуги»
+                                            (разделы → группы → услуги)
      action=case_save, slug, data:{}, photo?:'data:image/jpeg;base64,…'
                                           → добавить/изменить работу
      action=case_delete, slug             → удалить свою работу / сбросить
                                             правки встроенной
-   Ответ: {ok:true, content:{prices:{}, cases:{}}}
+   Ответ: {ok:true, content:{prices:{}, services:{sections:[]}, cases:{}}}
+   (prices — цены от прежней версии студии; services их заменяет)
 
    Авторизация — пин студии (сравнивается sha256-хэш).
    ============================================================ */
@@ -66,7 +68,7 @@ if (!is_file($dir . '/.htaccess')) {
         "<IfModule !mod_authz_core.c>\nDeny from all\n</IfModule>\n");
 }
 
-if (in_array($req['action'] ?? '', ['content', 'prices_save', 'case_save', 'case_delete'], true)) {
+if (in_array($req['action'] ?? '', ['content', 'services_save', 'case_save', 'case_delete'], true)) {
     handleContent($req);
 }
 
@@ -100,14 +102,11 @@ function handleContent($req) {
     $slug = (string)($req['slug'] ?? '');
     $slugOk = (bool)preg_match('/^[a-z0-9][a-z0-9-]{0,59}$/', $slug);
 
-    if ($action === 'prices_save') {
-        $p = [];
-        foreach ((array)($req['prices'] ?? []) as $id => $v) {
-            if (!preg_match('/^[a-z0-9-]{1,60}$/', (string)$id)) continue;
-            $n = (int)$v;
-            if ($n > 0 && $n < 10000000) $p[$id] = $n;
-        }
-        $c['prices'] = $p ?: new stdClass();
+    if ($action === 'services_save') {
+        $sections = cleanServices($req['sections'] ?? null);
+        if ($sections === null) out(['ok' => false, 'error' => 'bad_item']);
+        $c['services'] = ['sections' => $sections, 'ts' => (int)round(microtime(true) * 1000)];
+        $c['prices'] = new stdClass();   /* старые точечные цены больше не нужны */
     } elseif ($action === 'case_save') {
         if (!$slugOk) out(['ok' => false, 'error' => 'bad_slug']);
         $old = $cases[$slug] ?? [];
@@ -144,6 +143,45 @@ function handleContent($req) {
     flock($fp, LOCK_UN);
     fclose($fp);
     out(['ok' => true, 'content' => $c]);
+}
+
+/* прайс: только нужные поля, ограничения на длину и количество */
+function cleanServices($list) {
+    if (!is_array($list) || count($list) > 40) return null;
+    $t = function ($v, $max) { return mb_substr(trim((string)$v), 0, $max); };
+    $num = function ($v) { $n = (int)$v; return ($n > 0 && $n < 10000000) ? $n : 0; };
+    $anchor = function ($v) { $v = (string)$v; return preg_match('/^[a-z0-9-]{1,40}$/', $v) ? $v : ''; };
+    $out = [];
+    $seen = [];
+    foreach ($list as $s) {
+        if (!is_array($s)) return null;
+        $id = (string)($s['id'] ?? '');
+        if (!preg_match('/^[a-z][a-z0-9-]{0,39}$/', $id) || isset($seen[$id])) return null;
+        $seen[$id] = 1;
+        $title = $t($s['title'] ?? '', 120);
+        if ($title === '') return null;
+        $groups = [];
+        foreach (array_slice((array)($s['groups'] ?? []), 0, 30) as $g) {
+            if (!is_array($g)) continue;
+            $rows = [];
+            foreach (array_slice((array)($g['rows'] ?? []), 0, 80) as $r) {
+                if (!is_array($r)) continue;
+                $name = $t($r['name'] ?? '', 200);
+                if ($name === '') continue;
+                $rows[] = ['name' => $name, 'sub' => $t($r['sub'] ?? '', 300),
+                           'price' => $num($r['price'] ?? 0), 'anchor' => $anchor($r['anchor'] ?? '')];
+            }
+            if ($rows) $groups[] = ['title' => $t($g['title'] ?? '', 120), 'anchor' => $anchor($g['anchor'] ?? ''), 'rows' => $rows];
+        }
+        $out[] = [
+            'id' => $id, 'custom' => !empty($s['custom']), 'hidden' => !empty($s['hidden']),
+            'block' => ($s['block'] ?? '') === 'peels' ? 'peels' : 'injection',
+            'title' => $title, 'sub' => $t($s['sub'] ?? '', 200), 'desc' => $t($s['desc'] ?? '', 1000),
+            'from' => $num($s['from'] ?? 0), 'unit' => $t($s['unit'] ?? '', 30),
+            'groups' => $groups,
+        ];
+    }
+    return $out;
 }
 
 /* фото удаляем только из site-data/portfolio — встроенные из assets не трогаем */

@@ -378,29 +378,60 @@
     /* ---------- цены ---------- */
     .pr-search{margin-bottom:12px;background:#fff;}
     .pr-sec{background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);margin-bottom:12px;box-shadow:var(--shadow);overflow:hidden;}
-    .pr-sec__head{display:flex;align-items:center;gap:12px;width:100%;padding:16px 18px;text-align:left;}
-    .pr-sec__title{flex:1;font-family:var(--display);font-size:20px;font-weight:600;color:var(--teal);line-height:1.2;}
+    .pr-sec.off .pr-sec__head{opacity:.6;}
+    .pr-sec__head{display:flex;align-items:center;gap:10px;width:100%;padding:16px 18px;text-align:left;}
+    .pr-sec__title{flex:1;min-width:0;font-family:var(--display);font-size:20px;font-weight:600;color:var(--teal);line-height:1.2;}
     .pr-sec__from{font-size:13px;color:var(--gold-dark);font-weight:600;white-space:nowrap;}
-    .pr-sec__chev{transition:transform .2s;color:var(--muted);}
+    .pr-sec__chev{flex-shrink:0;transition:transform .2s;color:var(--muted);}
     .pr-sec.open .pr-sec__chev{transform:rotate(180deg);}
     .pr-sec__body{padding:0 18px 18px;display:none;}
     .pr-sec.open .pr-sec__body{display:block;}
-    .pr-group{font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-dark);margin:16px 0 4px;}
-    .pr-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--cream-soft);}
-    .pr-row:last-child{border-bottom:0;}
-    .pr-row__name{flex:1;min-width:0;font-size:14px;line-height:1.35;}
-    .pr-row__name small{display:block;color:var(--muted);font-size:12px;margin-top:2px;}
-    .pr-row--main .pr-row__name{font-weight:600;color:var(--teal);}
+    .pr-fields{display:grid;gap:12px;padding:14px;border-radius:var(--radius);background:var(--cream);margin-bottom:6px;}
+    .pr-field{display:flex;flex-direction:column;gap:5px;min-width:0;}
+    .pr-field__label{font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);}
+    .pr-field__hint{font-size:11.5px;color:var(--muted);}
+    .pr-fromrow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;}
+    .pr-txt{
+      width:100%;min-width:0;padding:11px 13px;font:400 15px/1.35 var(--body);color:var(--ink);
+      background:#fff;border:1.4px solid var(--border);border-radius:12px;outline:none;resize:vertical;
+    }
+    .pr-txt:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(197,165,114,.14);}
+    .pr-txt.bad,.pr-in input.bad{border-color:var(--error);box-shadow:0 0 0 4px rgba(208,69,69,.12);}
+    .pr-grp{margin-top:16px;padding-top:14px;border-top:1px solid var(--border);}
+    .pr-grp__head{display:flex;gap:6px;align-items:center;margin-bottom:8px;}
+    .pr-grp__title{flex:1;font-weight:600;color:var(--gold-dark);background:var(--cream);}
+    .pr-item{
+      display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px 8px;align-items:center;
+      padding:10px 0;border-bottom:1px dashed var(--border);
+    }
+    .pr-item__name{grid-column:1;font-weight:500;}
+    .pr-item__price{grid-column:2;}
+    .pr-item__acts{grid-column:3;grid-row:1 / span 2;display:flex;flex-direction:column;gap:4px;}
+    .pr-item__sub{grid-column:1 / span 2;font-size:13px;padding:8px 12px;color:var(--muted);}
     .pr-in{display:flex;align-items:center;gap:6px;flex-shrink:0;}
     .pr-in input{
       width:112px;padding:10px 12px;font:600 16px/1 var(--body);text-align:right;color:var(--ink);
       background:var(--cream);border:1.4px solid var(--border);border-radius:12px;outline:none;
     }
+    .pr-in input::placeholder{font-weight:500;font-size:13px;color:var(--muted);}
     .pr-in input:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(197,165,114,.14);}
-    .pr-in input.changed{border-color:var(--gold-dark);background:var(--gold-pale);}
-    .pr-in input.bad{border-color:var(--error);}
     .pr-in span{font-size:14px;color:var(--muted);}
-    .pr-in .pr-prefix{font-size:12.5px;}
+    .pr-ibtn{
+      min-width:34px;height:34px;padding:0 8px;border-radius:10px;font-size:14px;font-weight:600;
+      color:var(--teal);border:1.4px solid var(--border);background:#fff;transition:all .18s;
+    }
+    .pr-ibtn:hover{border-color:var(--gold);}
+    .pr-ibtn--del:hover{border-color:var(--error);color:var(--error);}
+    .pr-ibtn--wide{padding:0 14px;height:38px;font-size:13px;}
+    .pr-item__acts .pr-ibtn{height:28px;min-width:30px;font-size:12.5px;}
+    .pr-add{
+      display:block;width:100%;margin-top:10px;padding:12px;border-radius:12px;
+      font:600 14px/1 var(--body);color:var(--teal);border:1.6px dashed var(--gold);background:var(--cream);
+    }
+    .pr-add:hover{background:var(--gold-pale);}
+    .pr-add--grp{border-color:var(--border);color:var(--muted);margin-top:16px;}
+    .pr-add--section{margin:6px 0 0;padding:16px;font-size:15px;background:#fff;}
+    .pr-sec__foot{display:flex;justify-content:flex-end;margin-top:16px;}
     .savebar{
       position:sticky;bottom:12px;z-index:20;display:flex;align-items:center;gap:10px;flex-wrap:wrap;
       margin-top:18px;padding:12px 12px 12px 20px;border-radius:100px;
@@ -412,7 +443,17 @@
       .savebar{border-radius:20px;padding:12px;}
       .savebar__text{flex-basis:100%;text-align:center;}
       .savebar .bigbtn{flex:1;}
-      .pr-in input{width:96px;}
+      .pr-sec__body{padding:0 12px 14px;}
+      .pr-fields{padding:12px;}
+      .pr-in input{width:100px;}
+      .pr-fromrow{grid-template-columns:minmax(0,1fr);}
+      /* строка услуги на телефоне: название во всю ширину, ниже цена и кнопки */
+      .pr-item{grid-template-columns:minmax(0,1fr) auto;}
+      .pr-item__name{grid-column:1 / span 2;}
+      .pr-item__price{grid-column:1;grid-row:3;}
+      .pr-item__sub{grid-column:1 / span 2;grid-row:2;}
+      .pr-item__acts{grid-column:2;grid-row:3;flex-direction:row;}
+      .pr-item__acts .pr-ibtn{height:34px;min-width:36px;}
     }
     .toast{
       position:fixed;left:50%;top:16px;z-index:200;transform:translate(-50%,-30px);opacity:0;
@@ -483,8 +524,8 @@
         </button>
         <button class="hub__card" data-go="prices">
           <span class="hub__icon">₽</span>
-          <span class="hub__name">Изменить цены</span>
-          <span class="hub__text">Поменять стоимость услуг — сразу обновится на сайте</span>
+          <span class="hub__name">Цены и услуги</span>
+          <span class="hub__text">Изменить цену, добавить или убрать услугу — сразу обновится на сайте</span>
           <span class="hub__go">Открыть →</span>
         </button>
         <button class="hub__card" data-go="gift">
@@ -727,17 +768,18 @@
     <section class="tab" id="tab-prices" hidden>
       <div class="tabhead">
         <div>
-          <h2>Цены на сайте</h2>
-          <p>Поменяйте цифру и нажмите «Сохранить» — цена сразу обновится на сайте: в разделе «Услуги» и на главной. Нажмите на услугу, чтобы раскрыть её прайс.</p>
+          <h2>Цены и услуги</h2>
+          <p>Нажмите на раздел, чтобы раскрыть прайс. Меняйте названия и цены, добавляйте и удаляйте услуги — после «Сохранить» всё сразу появится на сайте в разделе «Услуги» (а цена «от» — и на главной).</p>
         </div>
       </div>
       <input class="finput pr-search" id="prSearch" type="search" placeholder="🔍 Найти: например, Tesoro или межбровье" autocomplete="off">
       <p class="pf-note" id="prNote">Загружаю прайс…</p>
       <div id="prList"></div>
+      <button class="pr-add pr-add--section" id="prAddSection" type="button" hidden>＋ Новый раздел услуг</button>
       <div class="savebar" id="prBar" hidden>
-        <span class="savebar__text" id="prBarText">Изменено: 0</span>
+        <span class="savebar__text">Есть несохранённые изменения</span>
         <button class="bigbtn bigbtn--plain" id="prUndo">Отменить</button>
-        <button class="bigbtn bigbtn--gold" id="prSave">Сохранить цены</button>
+        <button class="bigbtn bigbtn--gold" id="prSave">Сохранить</button>
       </div>
     </section>
   </div>
@@ -1160,7 +1202,7 @@
      (+ фото в site-data/portfolio/). Сайт (assets/js/main.js) читает этот
      файл и накладывает его поверх portfolio.js и цен из HTML.
      ============================================================ */
-  var content = { prices:{}, cases:{} };
+  var content = { prices:{}, cases:{}, services:null };
   var contentLoaded = false;
 
   function api(payload){
@@ -1173,7 +1215,7 @@
       });
   }
   function setContent(c){
-    content = { prices: c.prices || {}, cases: c.cases || {} };
+    content = { prices: c.prices || {}, cases: c.cases || {}, services: c.services || null };
     if(Array.isArray(content.prices)) content.prices = {};
     if(Array.isArray(content.cases)) content.cases = {};
     contentLoaded = true;
@@ -1610,139 +1652,341 @@
   }
 
   /* ================= ЦЕНЫ ================= */
-  /* Прайс берётся прямо со страницы services.html: каждая цена там
-     помечена data-price="<id>". Здесь — только новые числа по этим id. */
-  var prInited = false, prItems = [], prDefaults = {};
+  /* Редактор прайса. Исходный прайс — страница services.html (её разметка);
+     после первого сохранения весь прайс (разделы → группы → услуги) хранится
+     на хостинге в content.services, и сайт (main.js) рисует его оттуда. */
+  var prInited = false, prBound = false, svc = [], svcSaved = '', svcOpen = {}, svcFocus = null;
 
   function initPrices(){
     if(prInited) return; prInited = true;
+    bindPrices();
     var note = $id('prNote');
-    fetch('services.html', { cache:'no-cache' }).then(function(r){ return r.text(); }).then(function(html){
-      var doc = new DOMParser().parseFromString(html, 'text/html');
-      doc.querySelectorAll('.acc-item').forEach(function(sec){
-        var head = sec.querySelector('.acc-head__price [data-price]');
-        var s = {
-          title: (sec.querySelector('.acc-head__title') || {}).textContent || '',
-          main: head ? { id: head.dataset.price, name:'Цена «от» в заголовке услуги', sub:'показывается и на главной' } : null,
-          groups: []
-        };
-        sec.querySelectorAll('.price-group').forEach(function(g){
-          var grp = { title: (g.querySelector('.price-group__title') || {}).textContent || '', rows: [] };
-          g.querySelectorAll('.price-row').forEach(function(row){
-            var p = row.querySelector('[data-price]'); if(!p) return;
-            var sub = row.querySelector('.price-row__sub');
-            grp.rows.push({ id: p.dataset.price, name: row.querySelector('.price-row__name').textContent, sub: sub ? sub.textContent : '' });
-          });
-          if(grp.rows.length) s.groups.push(grp);
-        });
-        prItems.push(s);
-      });
-      doc.querySelectorAll('[data-price]').forEach(function(el){
-        prDefaults[el.dataset.price] = Number(el.textContent.replace(/\D/g, ''));
-      });
-      return loadContent();
-    }).then(function(){
+    note.textContent = 'Загружаю прайс…';
+    Promise.all([
+      fetch('services.html', { cache:'no-cache' }).then(function(r){ return r.text(); }),
+      loadContent()
+    ]).then(function(res){
+      svc = mergeSaved(parseServices(res[0]));
+      svcSaved = JSON.stringify(svc);
+      if(svc[0]) svcOpen[svc[0].id] = true;
       note.textContent = '';
-      renderPrices();
+      renderSvc();
     }).catch(function(e){
-      note.textContent = prItems.length ? 'Не удалось связаться с сайтом: ' + errText(e) : 'Не удалось загрузить прайс. Обновите страницу.';
-      if(prItems.length) renderPrices();
+      prInited = false;
+      note.textContent = 'Не удалось загрузить прайс: ' + errText(e) + ' Обновите страницу.';
     });
+  }
+  function bindPrices(){
+    if(prBound) return; prBound = true;
+    $id('prSearch').addEventListener('input', filterSvc);
+    $id('prUndo').addEventListener('click', function(){
+      if(!confirm('Отменить все несохранённые изменения в ценах?')) return;
+      svc = JSON.parse(svcSaved); renderSvc();
+    });
+    $id('prSave').addEventListener('click', saveSvc);
+    $id('prAddSection').addEventListener('click', function(){
+      var s = { id:'svc-' + Date.now().toString(36), custom:true, hidden:false, block:'injection',
+        title:'', sub:'', desc:'', from:0, unit:'', groups:[{ title:'', anchor:'', rows:[{ name:'', sub:'', price:0, anchor:'' }] }] };
+      svc.push(s); svcOpen[s.id] = true; svcFocus = 'title-' + s.id;
+      $id('prSearch').value = '';
+      renderSvc();
+    });
+    window.addEventListener('beforeunload', function(e){
+      if(prInited && svcSaved && JSON.stringify(svc) !== svcSaved){ e.preventDefault(); e.returnValue = ''; }
+    });
+  }
 
-    $id('prSearch').addEventListener('input', filterPrices);
-    $id('prUndo').addEventListener('click', function(){ renderPrices(); });
-    $id('prSave').addEventListener('click', savePrices);
-  }
-  function currentPrice(id){ return Number(content.prices[id]) || prDefaults[id] || 0; }
+  function toNum(t){ return Number(String(t || '').replace(/\D/g, '')) || 0; }
+  function txt(root, sel){ var e = root.querySelector(sel); return e ? e.textContent.trim() : ''; }
 
-  function renderPrices(){
-    var list = $id('prList'); list.innerHTML = '';
-    prItems.forEach(function(s, si){
-      var sec = document.createElement('div');
-      sec.className = 'pr-sec';
-      sec.innerHTML = '<button class="pr-sec__head" type="button"><span class="pr-sec__title"></span>' +
-        '<span class="pr-sec__from"></span><svg class="pr-sec__chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button>' +
-        '<div class="pr-sec__body"></div>';
-      sec.querySelector('.pr-sec__title').textContent = s.title;
-      if(s.main) sec.querySelector('.pr-sec__from').textContent = 'от ' + fmtNum(currentPrice(s.main.id)) + ' ₽';
-      sec.querySelector('.pr-sec__head').addEventListener('click', function(){ sec.classList.toggle('open'); });
-      var body = sec.querySelector('.pr-sec__body');
-      if(s.main) body.appendChild(priceRow(s.main, true));
-      s.groups.forEach(function(g){
-        var h = document.createElement('div'); h.className = 'pr-group'; h.textContent = g.title; body.appendChild(h);
-        g.rows.forEach(function(r){ body.appendChild(priceRow(r)); });
+  function parseServices(html){
+    var doc = new DOMParser().parseFromString(html, 'text/html');
+    var legacy = content.prices || {}; /* цены, сохранённые прежней версией студии */
+    var out = [];
+    doc.querySelectorAll('.acc-item').forEach(function(sec){
+      var head = sec.querySelector('.acc-head__price');
+      var num = head && head.querySelector('[data-price]');
+      var small = head && head.querySelector('small');
+      var wrap = sec.closest('section');
+      var s = {
+        id: sec.id, custom:false, hidden:false,
+        block: wrap && wrap.id === 'peels' ? 'peels' : 'injection',
+        title: txt(sec, '.acc-head__title'), sub: txt(sec, '.acc-head__sub'), desc:'',
+        from: Number(legacy[sec.id]) || (num ? toNum(num.textContent) : 0),
+        unit: small ? small.textContent.trim() : '',
+        groups: []
+      };
+      sec.querySelectorAll('.price-group').forEach(function(g){
+        var grp = { title: txt(g, '.price-group__title'), anchor: g.id || '', rows: [] };
+        g.querySelectorAll('.price-row').forEach(function(r){
+          var p = r.querySelector('.price-row__price [data-price]');
+          grp.rows.push({
+            name: txt(r, '.price-row__name'), sub: txt(r, '.price-row__sub'), anchor: r.id || '',
+            price: (p && Number(legacy[p.dataset.price])) || (p ? toNum(p.textContent) : 0)
+          });
+        });
+        s.groups.push(grp);
       });
-      if(si === 0) sec.classList.add('open');
-      list.appendChild(sec);
+      out.push(s);
     });
-    syncBar(); filterPrices();
+    return out;
   }
-  function priceRow(r, isMain){
-    var row = document.createElement('div');
-    row.className = 'pr-row' + (isMain ? ' pr-row--main' : '');
-    row.innerHTML = '<div class="pr-row__name"><span></span><small></small></div>' +
-      '<label class="pr-in">' + (isMain ? '<span class="pr-prefix">от</span>' : '') +
-      '<input type="text" inputmode="numeric" autocomplete="off"><span>₽</span></label>';
-    row.querySelector('.pr-row__name span').textContent = r.name;
-    row.querySelector('small').textContent = r.sub || '';
-    var inp = row.querySelector('input');
-    inp.dataset.id = r.id;
-    inp.dataset.orig = currentPrice(r.id);
-    inp.setAttribute('aria-label', r.name);
-    inp.value = fmtNum(currentPrice(r.id));
-    inp.addEventListener('focus', function(){ setTimeout(function(){ inp.select(); }, 0); });
-    inp.addEventListener('input', function(){
-      var n = inp.value.replace(/\D/g, '');
-      inp.value = n ? fmtNum(Number(n)) : '';
-      /* одна и та же цена «от» может стоять в нескольких местах — синхронизируем */
-      document.querySelectorAll('#prList input[data-id="' + r.id + '"]').forEach(function(o){ if(o !== inp) o.value = inp.value; });
-      syncBar();
+  /* сохранённый прайс главнее; разделы, появившиеся в HTML позже, добавляем */
+  function mergeSaved(base){
+    var saved = content.services && content.services.sections;
+    if(!saved || !saved.length) return base;
+    var res = JSON.parse(JSON.stringify(saved));
+    var have = {};
+    res.forEach(function(s){ have[s.id] = 1; });
+    base.forEach(function(s){ if(!have[s.id]) res.push(s); });
+    return res;
+  }
+
+  /* ---------- отрисовка редактора ---------- */
+  function el(tag, cls, text){
+    var e = document.createElement(tag);
+    if(cls) e.className = cls;
+    if(text != null) e.textContent = text;
+    return e;
+  }
+  function changed(){ syncBar(); }
+  function textField(obj, key, ph, max, onChange){
+    var i = el('input', 'pr-txt');
+    i.type = 'text'; i.value = obj[key] || ''; i.placeholder = ph; i.maxLength = max || 200;
+    i.addEventListener('input', function(){ obj[key] = i.value; i.classList.remove('bad'); if(onChange) onChange(i.value); changed(); });
+    return i;
+  }
+  function priceField(obj, key, prefix, ph){
+    var w = el('label', 'pr-in');
+    if(prefix) w.appendChild(el('span', 'pr-prefix', prefix));
+    var i = el('input');
+    i.type = 'text'; i.setAttribute('inputmode', 'numeric'); i.autocomplete = 'off';
+    i.placeholder = ph || '0';
+    i.value = obj[key] ? fmtNum(obj[key]) : '';
+    i.addEventListener('focus', function(){ setTimeout(function(){ i.select(); }, 0); });
+    i.addEventListener('input', function(){
+      var n = toNum(i.value);
+      obj[key] = n; i.value = n ? fmtNum(n) : '';
+      i.classList.remove('bad'); changed();
     });
-    return row;
+    w.appendChild(i);
+    w.appendChild(el('span', null, '₽'));
+    return w;
   }
-  function priceInputs(){ return Array.prototype.slice.call(document.querySelectorAll('#prList input[data-id]')); }
-  function syncBar(){
-    var changed = {};
-    priceInputs().forEach(function(inp){
-      var v = Number(inp.value.replace(/\D/g, ''));
-      var ch = v !== Number(inp.dataset.orig);
-      inp.classList.toggle('changed', ch && v > 0);
-      inp.classList.toggle('bad', !v);
-      if(ch) changed[inp.dataset.id] = 1;
-    });
-    var n = Object.keys(changed).length;
-    $id('prBar').hidden = !n;
-    $id('prBarText').textContent = 'Изменено цен: ' + n;
+  function iconBtn(label, title, fn, cls){
+    var b = el('button', 'pr-ibtn' + (cls ? ' ' + cls : ''), label);
+    b.type = 'button'; b.title = title; b.setAttribute('aria-label', title);
+    b.addEventListener('click', fn);
+    return b;
   }
-  function filterPrices(){
-    var q = $id('prSearch').value.trim().toLowerCase();
-    document.querySelectorAll('#prList .pr-sec').forEach(function(sec){
-      var any = false;
-      sec.querySelectorAll('.pr-row').forEach(function(row){
-        var hit = !q || row.textContent.toLowerCase().indexOf(q) >= 0 ||
-          sec.querySelector('.pr-sec__title').textContent.toLowerCase().indexOf(q) >= 0;
-        row.hidden = !hit; if(hit) any = true;
-      });
-      sec.hidden = !any;
-      if(q && any) sec.classList.add('open');
-    });
+  function move(arr, i, d){
+    var j = i + d;
+    if(j < 0 || j >= arr.length) return;
+    var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+    renderSvc();
   }
-  function savePrices(){
-    var inputs = priceInputs();
-    if(inputs.some(function(i){ return !Number(i.value.replace(/\D/g, '')); })){
-      toast('Есть пустая цена — впишите число.', true); return;
+  function fieldBox(label, input, hint){
+    var b = el('label', 'pr-field');
+    b.appendChild(el('span', 'pr-field__label', label));
+    b.appendChild(input);
+    if(hint) b.appendChild(el('span', 'pr-field__hint', hint));
+    return b;
+  }
+
+  function renderSvc(){
+    var list = $id('prList');
+    list.innerHTML = '';
+    svc.forEach(function(s){ list.appendChild(sectionEl(s)); });
+    $id('prAddSection').hidden = false;
+    syncBar(); filterSvc();
+    if(svcFocus){
+      var f = list.querySelector('[data-focus="' + svcFocus + '"]');
+      svcFocus = null;
+      if(f){ f.scrollIntoView({ behavior:'smooth', block:'center' }); setTimeout(function(){ f.focus(); }, 250); }
     }
-    /* на сервер — только отличия от цен в services.html */
-    var prices = {};
-    inputs.forEach(function(i){
-      var v = Number(i.value.replace(/\D/g, ''));
-      if(v !== prDefaults[i.dataset.id]) prices[i.dataset.id] = v;
+  }
+
+  function sectionEl(s){
+    var sec = el('div', 'pr-sec' + (svcOpen[s.id] ? ' open' : '') + (s.hidden ? ' off' : ''));
+    sec.dataset.id = s.id;
+    var head = el('button', 'pr-sec__head'); head.type = 'button';
+    var hTitle = el('span', 'pr-sec__title', s.title || 'Новый раздел');
+    var hFrom = el('span', 'pr-sec__from', s.from ? 'от ' + fmtNum(s.from) + ' ₽' : '');
+    head.appendChild(hTitle);
+    if(s.hidden) head.appendChild(el('span', 'badge badge--off', 'Скрыт'));
+    head.appendChild(hFrom);
+    head.insertAdjacentHTML('beforeend', '<svg class="pr-sec__chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>');
+    head.addEventListener('click', function(){
+      svcOpen[s.id] = !svcOpen[s.id];
+      sec.classList.toggle('open', !!svcOpen[s.id]);
     });
+    sec.appendChild(head);
+
+    var body = el('div', 'pr-sec__body');
+    /* --- раздел --- */
+    var fields = el('div', 'pr-fields');
+    var tIn = textField(s, 'title', 'Например: Контурная пластика губ', 120, function(v){ hTitle.textContent = v || 'Новый раздел'; });
+    tIn.dataset.focus = 'title-' + s.id; tIn.dataset.role = 'title';
+    fields.appendChild(fieldBox('Название раздела', tIn));
+    fields.appendChild(fieldBox('Подпись под названием', textField(s, 'sub', 'Например: Объём, форма и контур', 200), 'необязательно'));
+    var fromRow = el('div', 'pr-fromrow');
+    var fromField = priceField(s, 'from', 'от', 'авто');
+    fromField.querySelector('input').addEventListener('input', function(){ hFrom.textContent = s.from ? 'от ' + fmtNum(s.from) + ' ₽' : ''; });
+    fromRow.appendChild(fieldBox('Цена «от»', fromField, 'пусто — возьмём самую низкую цену'));
+    fromRow.appendChild(fieldBox('За что', textField(s, 'unit', '/ 1 ml', 30), 'необязательно'));
+    fields.appendChild(fromRow);
+    if(s.custom){
+      var d = el('textarea', 'pr-txt');
+      d.rows = 3; d.maxLength = 1000; d.value = s.desc || '';
+      d.placeholder = 'Пара предложений: что это за процедура и какой результат';
+      d.addEventListener('input', function(){ s.desc = d.value; changed(); });
+      fields.appendChild(fieldBox('Описание', d, 'необязательно'));
+      var where = el('div', 'chips'); where.style.margin = '0';
+      [['injection', 'Инъекции'], ['peels', 'Уходовые процедуры']].forEach(function(o){
+        var c = el('button', 'chip' + (s.block === o[0] ? ' on' : ''), o[1]); c.type = 'button';
+        c.addEventListener('click', function(){ s.block = o[0]; where.querySelectorAll('.chip').forEach(function(x){ x.classList.toggle('on', x === c); }); changed(); });
+        where.appendChild(c);
+      });
+      fields.appendChild(fieldBox('Где показать на странице «Услуги»', where));
+    }
+    body.appendChild(fields);
+
+    /* --- группы и услуги --- */
+    s.groups.forEach(function(g, gi){
+      var grp = el('div', 'pr-grp');
+      var gh = el('div', 'pr-grp__head');
+      var gIn = textField(g, 'title', 'Название группы, например «1 ml» (необязательно)', 120);
+      gIn.classList.add('pr-grp__title');
+      gh.appendChild(gIn);
+      gh.appendChild(iconBtn('↑', 'Группу выше', function(){ move(s.groups, gi, -1); }));
+      gh.appendChild(iconBtn('↓', 'Группу ниже', function(){ move(s.groups, gi, 1); }));
+      gh.appendChild(iconBtn('🗑', 'Удалить группу', function(){
+        var hasRows = g.rows.some(function(r){ return r.name.trim(); });
+        if(hasRows && !confirm('Удалить группу «' + (g.title || 'без названия') + '» вместе со всеми её услугами?')) return;
+        s.groups.splice(gi, 1); renderSvc();
+      }, 'pr-ibtn--del'));
+      grp.appendChild(gh);
+
+      g.rows.forEach(function(r, ri){
+        var row = el('div', 'pr-item');
+        var nIn = textField(r, 'name', 'Название услуги', 200);
+        nIn.classList.add('pr-item__name'); nIn.dataset.role = 'name';
+        nIn.dataset.focus = 'row-' + s.id + '-' + gi + '-' + ri;
+        row.appendChild(nIn);
+        var pf = priceField(r, 'price', '', 'по запросу');
+        pf.classList.add('pr-item__price');
+        row.appendChild(pf);
+        var sIn = textField(r, 'sub', 'Пояснение — необязательно', 300);
+        sIn.classList.add('pr-item__sub');
+        row.appendChild(sIn);
+        var acts = el('div', 'pr-item__acts');
+        acts.appendChild(iconBtn('↑', 'Выше', function(){ move(g.rows, ri, -1); }));
+        acts.appendChild(iconBtn('↓', 'Ниже', function(){ move(g.rows, ri, 1); }));
+        acts.appendChild(iconBtn('🗑', 'Удалить услугу', function(){
+          if(r.name.trim() && !confirm('Удалить «' + r.name + '»?')) return;
+          g.rows.splice(ri, 1); renderSvc();
+        }, 'pr-ibtn--del'));
+        row.appendChild(acts);
+        grp.appendChild(row);
+      });
+
+      var addRow = el('button', 'pr-add', '＋ Добавить услугу'); addRow.type = 'button';
+      addRow.addEventListener('click', function(){
+        g.rows.push({ name:'', sub:'', price:0, anchor:'' });
+        svcFocus = 'row-' + s.id + '-' + gi + '-' + (g.rows.length - 1);
+        renderSvc();
+      });
+      grp.appendChild(addRow);
+      body.appendChild(grp);
+    });
+
+    var addGrp = el('button', 'pr-add pr-add--grp', '＋ Добавить группу цен'); addGrp.type = 'button';
+    addGrp.addEventListener('click', function(){
+      s.groups.push({ title:'', anchor:'', rows:[{ name:'', sub:'', price:0, anchor:'' }] });
+      svcFocus = 'row-' + s.id + '-' + (s.groups.length - 1) + '-0';
+      renderSvc();
+    });
+    body.appendChild(addGrp);
+
+    var foot = el('div', 'pr-sec__foot');
+    if(s.custom){
+      foot.appendChild(iconBtn('🗑 Удалить раздел', 'Удалить раздел', function(){
+        if(!confirm('Удалить раздел «' + (s.title || 'Новый раздел') + '» целиком?')) return;
+        svc.splice(svc.indexOf(s), 1); renderSvc();
+      }, 'pr-ibtn--wide pr-ibtn--del'));
+    } else {
+      foot.appendChild(iconBtn(s.hidden ? '👁 Показать раздел на сайте' : 'Скрыть раздел с сайта', 'Скрыть или показать раздел', function(){
+        s.hidden = !s.hidden; renderSvc();
+      }, 'pr-ibtn--wide'));
+    }
+    body.appendChild(foot);
+    sec.appendChild(body);
+    return sec;
+  }
+
+  function syncBar(){
+    var dirty = JSON.stringify(svc) !== svcSaved;
+    $id('prBar').hidden = !dirty;
+  }
+  function filterSvc(){
+    var q = $id('prSearch').value.trim().toLowerCase();
+    document.querySelectorAll('#prList .pr-sec').forEach(function(secEl){
+      var s = svc.filter(function(x){ return x.id === secEl.dataset.id; })[0];
+      if(!s) return;
+      var parts = [s.title, s.sub];
+      s.groups.forEach(function(g){
+        parts.push(g.title);
+        g.rows.forEach(function(r){ parts.push(r.name, r.sub); });
+      });
+      var hay = parts.join(' ').toLowerCase();
+      var hit = !q || hay.indexOf(q) >= 0;
+      secEl.hidden = !hit;
+      if(q && hit) secEl.classList.add('open');
+      else secEl.classList.toggle('open', !!svcOpen[s.id]);
+    });
+  }
+
+  /* ---------- проверка и сохранение ---------- */
+  function svcError(secId, selector, text){
+    svcOpen[secId] = true;
+    $id('prSearch').value = '';
+    renderSvc();
+    var secEl = document.querySelector('#prList .pr-sec[data-id="' + secId + '"]');
+    var bad = secEl && secEl.querySelector(selector);
+    if(bad){ bad.classList.add('bad'); bad.scrollIntoView({ behavior:'smooth', block:'center' }); setTimeout(function(){ bad.focus(); }, 300); }
+    toast(text, true);
+  }
+  function saveSvc(){
+    var data = JSON.parse(JSON.stringify(svc));
+    for(var si = 0; si < data.length; si++){
+      var s = data[si];
+      if(!s.title.trim()) return svcError(s.id, '[data-role="title"]', 'Впишите название раздела.');
+      /* пустые строки (без названия и цены) просто убираем */
+      s.groups.forEach(function(g){ g.rows = g.rows.filter(function(r){ return r.name.trim() || r.price; }); });
+      for(var gi = 0; gi < s.groups.length; gi++){
+        for(var ri = 0; ri < s.groups[gi].rows.length; ri++){
+          if(!s.groups[gi].rows[ri].name.trim()){
+            svc[si].groups[gi].rows = s.groups[gi].rows;
+            return svcError(s.id, '[data-focus="row-' + s.id + '-' + gi + '-' + ri + '"]', 'У услуги есть цена, но нет названия.');
+          }
+        }
+      }
+      s.groups = s.groups.filter(function(g){ return g.rows.length; });
+      if(!s.from){
+        var prices = [];
+        s.groups.forEach(function(g){ g.rows.forEach(function(r){ if(r.price) prices.push(r.price); }); });
+        s.from = prices.length ? Math.min.apply(null, prices) : 0;
+      }
+    }
     var btn = $id('prSave'); btn.disabled = true; btn.textContent = 'Сохраняю…';
-    api({ action:'prices_save', prices:prices }).then(function(d){
-      setContent(d.content); renderPrices(); toast('Цены обновлены на сайте ✓');
+    api({ action:'services_save', sections:data }).then(function(d){
+      setContent(d.content);
+      svc = mergeSaved([]);
+      svcSaved = JSON.stringify(svc);
+      renderSvc();
+      toast('Готово! Прайс обновлён на сайте ✓');
     }).catch(function(e){ toast(errText(e), true); })
-      .then(function(){ btn.disabled = false; btn.textContent = 'Сохранить цены'; });
+      .then(function(){ btn.disabled = false; btn.textContent = 'Сохранить'; });
   }
 
   /* ---------- автологин в рамках сессии ---------- */
