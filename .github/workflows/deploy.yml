@@ -76,12 +76,12 @@ jobs:
       - name: Verify site is live
         run: |
           set -e
-          for url in "https://doctorbobrova.ru/" "https://doctorbobrova.ru/gift-studio.html"; do
+          for url in "https://doctorbobrova.ru/" "https://doctorbobrova.ru/studio.html" "https://doctorbobrova.ru/studio/" "https://doctorbobrova.ru/gift-studio.html"; do
             code=$(curl -s -o /dev/null -w '%{http_code}' --retry 3 --max-time 30 "$url")
             echo "$url -> HTTP $code"
             [ "$code" = "200" ] || { echo "::error::$url вернул $code"; exit 1; }
           done
-          curl -s --max-time 30 https://doctorbobrova.ru/gift-studio.html | grep -q "Студия доктора" \
+          curl -s --max-time 30 https://doctorbobrova.ru/studio.html | grep -q "Студия доктора" \
             && echo "✓ Студия доктора на проде обновлена"
           # PHP-API истории: с неверным пином обязан ответить {"ok":false,"error":"auth"}
           resp=$(curl -s --max-time 30 -X POST -d '{"pin":"wrong","action":"list"}' https://doctorbobrova.ru/gift-api.php)
